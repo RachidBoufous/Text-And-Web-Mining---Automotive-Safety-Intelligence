@@ -1,0 +1,106 @@
+# Automotive Safety Intelligence — Python, Jupyter, Streamlit
+# Keep source code, notebooks, documentation, pyproject.toml and uv.lock in Git.
+
+# Python environments
+.venv/
+venv/
+env/
+ENV/
+.python-version.local
+
+# Python caches / tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+.ipython/
+.jupyter/
+# HTML/PDF exports created when running notebooks (not the source .ipynb files)
+/notebooks/*.html
+/notebooks/*.pdf
+/notebooks/*.nbconvert.ipynb
+
+# Build and package output
+build/
+dist/
+*.egg-info/
+*.egg/
+
+# Private settings / credentials (DO commit .streamlit/config.toml)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.streamlit/secrets.*.toml
+*.pem
+*.key
+
+# Large source data, processed complaints and all generated result tables/figures.
+# These may include source narratives or identifiers and are rebuilt from notebooks.
+/data/raw/
+/data/interim/
+/data/processed/
+/data/results/
+/data/cache/
+
+# Trained ML models and sparse matrices. The dashboard requires these locally,
+# but they should not be committed to a standard public Git repository.
+/models/
+
+# Accidental generated artifacts outside their standard directories
+*.joblib
+*.pkl
+*.pickle
+*.parquet
+*.feather
+*.arrow
+*.npz
+*.npy
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.zip
+
+# Keep local backups of old dashboard versions out of Git
+/app/streamlit_app_v1.py
+/app/streamlit_app_phase*.py
+/app/*_backup.py
+*_backup/
+*.bak
+*.backup
+*.tmp
+*.temp
+
+# Logs / local system files
+*.log
+logs/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors (allow optional shared VS Code configs)
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local experiment outputs
+wandb/
+mlruns/
+lightning_logs/
+
+# Do not ignore README.md, .gitignore, .streamlit/config.toml,
+# uv.lock, pyproject.toml, app/*.py, notebooks/*.ipynb, or tests/.
