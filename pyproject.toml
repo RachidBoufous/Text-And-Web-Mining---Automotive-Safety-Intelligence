@@ -1,11 +1,14 @@
 [project]
 name = "text-web-mining-project"
 version = "0.1.0"
-description = "Add your description here"
+description = "Text mining and interactive analysis of NHTSA vehicle complaints"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "altair>=6.3.0",
+    "joblib",
+    "numpy",
+    "scipy",
     "matplotlib>=3.11.2",
     "pandas>=3.1.0",
     "pyarrow>=26.0.1",

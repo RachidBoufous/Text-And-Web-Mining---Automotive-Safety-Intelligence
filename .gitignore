@@ -28,9 +28,9 @@ htmlcov/
 .ipython/
 .jupyter/
 # HTML/PDF exports created when running notebooks (not the source .ipynb files)
-/notebooks/*.html
-/notebooks/*.pdf
-/notebooks/*.nbconvert.ipynb
+/[Nn]otebooks/*.html
+/[Nn]otebooks/*.pdf
+/[Nn]otebooks/*.nbconvert.ipynb
 
 # Build and package output
 build/
@@ -104,3 +104,7 @@ lightning_logs/
 
 # Do not ignore README.md, .gitignore, .streamlit/config.toml,
 # uv.lock, pyproject.toml, app/*.py, notebooks/*.ipynb, or tests/.
+
+/Exports/
+*.rar
+*.7z
