@@ -7,6 +7,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from research_pipeline import render_pipeline
+
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "data" / "results"
@@ -63,79 +65,6 @@ def show_missing(path):
         f"Result not available: "
         f"`data/results/{path}`. "
         "Export it from the relevant notebook."
-    )
-
-
-# -------------------------------------------------
-# 1. Research workflow
-# -------------------------------------------------
-
-def render_pipeline():
-    st.subheader("Research Pipeline")
-
-    steps = pd.DataFrame([
-        {
-            "Stage": "01–02",
-            "Activity": "Data inspection, audit and sampling",
-            "Output": "70,000 unique complaints",
-        },
-        {
-            "Stage": "03",
-            "Activity": "Exploratory data analysis",
-            "Output": "Descriptive statistics and charts",
-        },
-        {
-            "Stage": "04",
-            "Activity": "Text preprocessing",
-            "Output": "Cleaned narrative representations",
-        },
-        {
-            "Stage": "05",
-            "Activity": "TF-IDF exploratory analysis",
-            "Output": "Vocabulary and text statistics",
-        },
-        {
-            "Stage": "06",
-            "Activity": "NMF topic modeling",
-            "Output": "12-topic model and assignments",
-        },
-        {
-            "Stage": "07",
-            "Activity": "Multi-label classification",
-            "Output": "Ten component classifiers",
-        },
-        {
-            "Stage": "08",
-            "Activity": "Similarity search",
-            "Output": "TF-IDF retrieval index",
-        },
-        {
-            "Stage": "09",
-            "Activity": "Dashboard integration",
-            "Output": "Interactive Streamlit application",
-        },
-    ])
-
-    show_table(steps)
-
-    st.markdown(
-        """
-        **Dataset:** NHTSA Office of Defects Investigation
-        vehicle owner complaints.
-
-        **Research sample:** 70,000 unique complaints,
-        selected from eligible records received during
-        2020–2026.
-
-        **Important:** This is a research sample, not
-        a census of all vehicle failures or a measure
-        of manufacturer reliability.
-        """
-    )
-
-    st.link_button(
-        "Official NHTSA Dataset",
-        "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
     )
 
 

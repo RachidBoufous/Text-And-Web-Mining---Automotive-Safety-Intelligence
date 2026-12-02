@@ -1,0 +1,533 @@
+{
+  "preview": [
+    {
+      "ODINO": "11633475",
+      "MAKETXT": "BUICK",
+      "MODELTXT": "ENVISTA",
+      "YEARTXT": "2024",
+      "COMPDESC": "ELECTRICAL SYSTEM",
+      "word_count": "109"
+    },
+    {
+      "ODINO": "11633475",
+      "MAKETXT": "BUICK",
+      "MODELTXT": "ENVISTA",
+      "YEARTXT": "2024",
+      "COMPDESC": "VEHICLE SPEED CONTROL",
+      "word_count": "109"
+    },
+    {
+      "ODINO": "11633475",
+      "MAKETXT": "BUICK",
+      "MODELTXT": "ENVISTA",
+      "YEARTXT": "2024",
+      "COMPDESC": "UNKNOWN OR OTHER",
+      "word_count": "109"
+    }
+  ],
+  "archives": [
+    {
+      "archive": "COMPLAINTS_RECEIVED_2020-2024.zip",
+      "rows_read": "418884",
+      "vehicle_rows": "413239"
+    },
+    {
+      "archive": "COMPLAINTS_RECEIVED_2025-2026.zip",
+      "rows_read": "210347",
+      "vehicle_rows": "207365"
+    }
+  ],
+  "eligibility": [
+    {
+      "Stage": "Unique vehicle complaints",
+      "Count": "431199"
+    },
+    {
+      "Stage": "Within selected receipt-date range",
+      "Count": "431199"
+    },
+    {
+      "Stage": "Within range and 20+ words",
+      "Count": "394662"
+    },
+    {
+      "Stage": "Duplicate narratives removed",
+      "Count": "2706"
+    },
+    {
+      "Stage": "Final eligible complaints",
+      "Count": "391956"
+    }
+  ],
+  "components": [
+    {
+      "Component": "ENGINE",
+      "Complaints": "15270",
+      "Share %": "21.81"
+    },
+    {
+      "Component": "ELECTRICAL SYSTEM",
+      "Complaints": "12551",
+      "Share %": "17.93"
+    },
+    {
+      "Component": "POWER TRAIN",
+      "Complaints": "10410",
+      "Share %": "14.87"
+    },
+    {
+      "Component": "UNKNOWN OR OTHER",
+      "Complaints": "9615",
+      "Share %": "13.74"
+    },
+    {
+      "Component": "STEERING",
+      "Complaints": "6506",
+      "Share %": "9.29"
+    },
+    {
+      "Component": "SERVICE BRAKES",
+      "Complaints": "5881",
+      "Share %": "8.40"
+    }
+  ],
+  "labels": [
+    {
+      "Components per Complaint": "0",
+      "Complaints": "1",
+      "Share %": "0.00"
+    },
+    {
+      "Components per Complaint": "1",
+      "Complaints": "47723",
+      "Share %": "68.18"
+    },
+    {
+      "Components per Complaint": "2",
+      "Complaints": "12935",
+      "Share %": "18.48"
+    },
+    {
+      "Components per Complaint": "3",
+      "Complaints": "9335",
+      "Share %": "13.34"
+    },
+    {
+      "Components per Complaint": "4",
+      "Complaints": "5",
+      "Share %": "0.01"
+    },
+    {
+      "Components per Complaint": "5",
+      "Complaints": "1",
+      "Share %": "0.00"
+    }
+  ],
+  "years": [
+    {
+      "Year": "2020",
+      "Complaints": "9445",
+      "Share %": "13.49"
+    },
+    {
+      "Year": "2021",
+      "Complaints": "7980",
+      "Share %": "11.40"
+    },
+    {
+      "Year": "2022",
+      "Complaints": "8673",
+      "Share %": "12.39"
+    },
+    {
+      "Year": "2023",
+      "Complaints": "10358",
+      "Share %": "14.80"
+    },
+    {
+      "Year": "2024",
+      "Complaints": "10752",
+      "Share %": "15.36"
+    },
+    {
+      "Year": "2025",
+      "Complaints": "11827",
+      "Share %": "16.90"
+    },
+    {
+      "Year": "2026",
+      "Complaints": "10965",
+      "Share %": "15.66"
+    }
+  ],
+  "versions": [
+    {
+      "Representation": "Original",
+      "Median Tokens": "93.0",
+      "Mean Tokens": "112.86",
+      "Empty Documents": "0"
+    },
+    {
+      "Representation": "Cleaned",
+      "Median Tokens": "95.0",
+      "Mean Tokens": "114.65",
+      "Empty Documents": "0"
+    },
+    {
+      "Representation": "Topic-prepared",
+      "Median Tokens": "46.0",
+      "Mean Tokens": "55.72",
+      "Empty Documents": "0"
+    }
+  ],
+  "tokens": [
+    {
+      "Clean text": "the engine does not start in cold weather",
+      "Topic text": "engine does not start cold weather"
+    },
+    {
+      "Clean text": "the abs warning light stays on",
+      "Topic text": "abs warning light stays"
+    },
+    {
+      "Clean text": "the battery shows error code p0300",
+      "Topic text": "battery shows error code p0300"
+    },
+    {
+      "Clean text": "the brakes never work correctly",
+      "Topic text": "brakes never work correctly"
+    }
+  ],
+  "terms": [
+    {
+      "Term": "vehicle",
+      "Total Frequency": "111008",
+      "Document Frequency": "38800",
+      "Document Share %": "55.43"
+    },
+    {
+      "Term": "not",
+      "Total Frequency": "98329",
+      "Document Frequency": "47170",
+      "Document Share %": "67.39"
+    },
+    {
+      "Term": "contact",
+      "Total Frequency": "72950",
+      "Document Frequency": "17605",
+      "Document Share %": "25.15"
+    },
+    {
+      "Term": "car",
+      "Total Frequency": "56005",
+      "Document Frequency": "22969",
+      "Document Share %": "32.81"
+    },
+    {
+      "Term": "failure",
+      "Total Frequency": "52918",
+      "Document Frequency": "22897",
+      "Document Share %": "32.71"
+    },
+    {
+      "Term": "engine",
+      "Total Frequency": "37626",
+      "Document Frequency": "16975",
+      "Document Share %": "24.25"
+    }
+  ],
+  "phrases": [
+    {
+      "Phrase": "contact stated",
+      "Total Frequency": "26688",
+      "Document Frequency": "16078"
+    },
+    {
+      "Phrase": "contact owns",
+      "Total Frequency": "15332",
+      "Document Frequency": "15325"
+    },
+    {
+      "Phrase": "failure mileage",
+      "Total Frequency": "14167",
+      "Document Frequency": "14132"
+    },
+    {
+      "Phrase": "vehicle was not",
+      "Total Frequency": "10884",
+      "Document Frequency": "9667"
+    },
+    {
+      "Phrase": "did not",
+      "Total Frequency": "7581",
+      "Document Frequency": "6217"
+    },
+    {
+      "Phrase": "mileage was approximately",
+      "Total Frequency": "7535",
+      "Document Frequency": "7521"
+    }
+  ],
+  "trend": [
+    {
+      "Year": "2020",
+      "Original Topic 07 %": "3.14",
+      "Topic 07 % Without Admin Markers": "2.63",
+      "Remaining Complaints": "9328"
+    },
+    {
+      "Year": "2021",
+      "Original Topic 07 %": "5.04",
+      "Topic 07 % Without Admin Markers": "4.53",
+      "Remaining Complaints": "7875"
+    },
+    {
+      "Year": "2022",
+      "Original Topic 07 %": "7.55",
+      "Topic 07 % Without Admin Markers": "6.85",
+      "Remaining Complaints": "8550"
+    },
+    {
+      "Year": "2023",
+      "Original Topic 07 %": "7.55",
+      "Topic 07 % Without Admin Markers": "6.36",
+      "Remaining Complaints": "10137"
+    },
+    {
+      "Year": "2024",
+      "Original Topic 07 %": "9.36",
+      "Topic 07 % Without Admin Markers": "6.22",
+      "Remaining Complaints": "10126"
+    },
+    {
+      "Year": "2025",
+      "Original Topic 07 %": "14.75",
+      "Topic 07 % Without Admin Markers": "10.42",
+      "Remaining Complaints": "10996"
+    },
+    {
+      "Year": "2026",
+      "Original Topic 07 %": "23.35",
+      "Topic 07 % Without Admin Markers": "18.47",
+      "Remaining Complaints": "10079"
+    }
+  ],
+  "k": [
+    {
+      "Topics": "8",
+      "Train Reconstruction Error": "0.9453",
+      "Validation Reconstruction Error": "0.9479",
+      "Topic Diversity": "0.8750",
+      "Mean Topic Similarity": "0.1368",
+      "Iterations": "37",
+      "Convergence Warning": "False"
+    },
+    {
+      "Topics": "12",
+      "Train Reconstruction Error": "0.9392",
+      "Validation Reconstruction Error": "0.9423",
+      "Topic Diversity": "0.8917",
+      "Mean Topic Similarity": "0.0968",
+      "Iterations": "48",
+      "Convergence Warning": "False"
+    },
+    {
+      "Topics": "16",
+      "Train Reconstruction Error": "0.9338",
+      "Validation Reconstruction Error": "0.9369",
+      "Topic Diversity": "0.8625",
+      "Mean Topic Similarity": "0.0768",
+      "Iterations": "64",
+      "Convergence Warning": "False"
+    }
+  ],
+  "classifier": [
+    {
+      "Partition": "Test",
+      "Model": "Frequency Baseline",
+      "Micro Precision": "0.2155",
+      "Micro Recall": "0.2209",
+      "Micro F1": "0.2182",
+      "Macro F1": "0.0355",
+      "Weighted F1": "0.0783",
+      "Exact Match": "0.1229",
+      "Hamming Loss": "0.1544"
+    },
+    {
+      "Partition": "Test",
+      "Model": "Logistic Regression (Tuned)",
+      "Micro Precision": "0.6589",
+      "Micro Recall": "0.7135",
+      "Micro F1": "0.6851",
+      "Macro F1": "0.6613",
+      "Weighted F1": "0.6884",
+      "Exact Match": "0.5500",
+      "Hamming Loss": "0.0640"
+    }
+  ],
+  "labels_f1": [
+    {
+      "Component": "AIR BAGS",
+      "Precision": "0.8554",
+      "Recall": "0.8409",
+      "F1": "0.8481",
+      "Average Precision": "0.8769",
+      "Support": "591",
+      "True Positives": "497",
+      "False Positives": "84",
+      "False Negatives": "94"
+    },
+    {
+      "Component": "STEERING",
+      "Precision": "0.8319",
+      "Recall": "0.7992",
+      "F1": "0.8152",
+      "Average Precision": "0.8626",
+      "Support": "991",
+      "True Positives": "792",
+      "False Positives": "160",
+      "False Negatives": "199"
+    },
+    {
+      "Component": "ENGINE",
+      "Precision": "0.7037",
+      "Recall": "0.7783",
+      "F1": "0.7391",
+      "Average Precision": "0.8100",
+      "Support": "2264",
+      "True Positives": "1762",
+      "False Positives": "742",
+      "False Negatives": "502"
+    },
+    {
+      "Component": "SERVICE BRAKES",
+      "Precision": "0.6696",
+      "Recall": "0.7707",
+      "F1": "0.7166",
+      "Average Precision": "0.7611",
+      "Support": "894",
+      "True Positives": "689",
+      "False Positives": "340",
+      "False Negatives": "205"
+    },
+    {
+      "Component": "SUSPENSION",
+      "Precision": "0.6620",
+      "Recall": "0.7030",
+      "F1": "0.6819",
+      "Average Precision": "0.6816",
+      "Support": "404",
+      "True Positives": "284",
+      "False Positives": "145",
+      "False Negatives": "120"
+    },
+    {
+      "Component": "POWER TRAIN",
+      "Precision": "0.7149",
+      "Recall": "0.6457",
+      "F1": "0.6786",
+      "Average Precision": "0.7424",
+      "Support": "1561",
+      "True Positives": "1008",
+      "False Positives": "402",
+      "False Negatives": "553"
+    },
+    {
+      "Component": "ELECTRICAL SYSTEM",
+      "Precision": "0.6026",
+      "Recall": "0.7208",
+      "F1": "0.6564",
+      "Average Precision": "0.6941",
+      "Support": "1988",
+      "True Positives": "1433",
+      "False Positives": "945",
+      "False Negatives": "555"
+    },
+    {
+      "Component": "FUEL/PROPULSION SYSTEM",
+      "Precision": "0.6048",
+      "Recall": "0.5591",
+      "F1": "0.5810",
+      "Average Precision": "0.6248",
+      "Support": "728",
+      "True Positives": "407",
+      "False Positives": "266",
+      "False Negatives": "321"
+    },
+    {
+      "Component": "STRUCTURE:BODY",
+      "Precision": "0.4415",
+      "Recall": "0.6194",
+      "F1": "0.5155",
+      "Average Precision": "0.4662",
+      "Support": "402",
+      "True Positives": "249",
+      "False Positives": "315",
+      "False Negatives": "153"
+    },
+    {
+      "Component": "VEHICLE SPEED CONTROL",
+      "Precision": "0.3304",
+      "Recall": "0.4494",
+      "F1": "0.3809",
+      "Average Precision": "0.3125",
+      "Support": "425",
+      "True Positives": "191",
+      "False Positives": "387",
+      "False Negatives": "234"
+    }
+  ],
+  "split": [
+    {
+      "Partition": "Train",
+      "Complaints": "48992",
+      "Percentage": "69.99"
+    },
+    {
+      "Partition": "Validation",
+      "Complaints": "10502",
+      "Percentage": "15.00"
+    },
+    {
+      "Partition": "Test",
+      "Complaints": "10506",
+      "Percentage": "15.01"
+    }
+  ],
+  "search": [
+    {
+      "Partition": "Test",
+      "Method": "Binary BoW",
+      "P@10": "0.4552",
+      "Recall@10": "0.0024",
+      "Recall@50": "0.0092",
+      "Hit@10": "0.900",
+      "MRR@10": "0.6535",
+      "AP@10": "0.3458",
+      "NDCG@10": "0.471"
+    },
+    {
+      "Partition": "Test",
+      "Method": "TF-IDF",
+      "P@10": "0.5500",
+      "Recall@10": "0.0037",
+      "Recall@50": "0.0146",
+      "Hit@10": "0.924",
+      "MRR@10": "0.7378",
+      "AP@10": "0.4426",
+      "NDCG@10": "0.563"
+    }
+  ],
+  "human": [
+    {
+      "Method": "Binary BoW",
+      "Strict P@5": "0.4167",
+      "Pooled NDCG@5": "0.5036"
+    },
+    {
+      "Method": "TF-IDF",
+      "Strict P@5": "0.5667",
+      "Pooled NDCG@5": "0.7146"
+    }
+  ]
+}

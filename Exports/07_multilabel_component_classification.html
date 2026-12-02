@@ -11571,6 +11571,187 @@ Model directory: D:\UNIDEB\S3\Text and web mining\text-web-mining-project\models
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5a90a8cf">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Cell-19-%E2%80%94-Performance-on-labeled-versus-zero-target-complaints">Cell 19 — Performance on labeled versus zero-target complaints<a class="anchor-link" href="#Cell-19-%E2%80%94-Performance-on-labeled-versus-zero-target-complaints">¶</a></h3>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=68241cfa">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ----------------------------------------------</span>
+<span class="c1"># Additional diagnostic — no model retraining</span>
+<span class="c1"># ----------------------------------------------</span>
+
+<span class="c1"># Test complaints containing at least one</span>
+<span class="c1"># of our ten target labels</span>
+<span class="n">has_target_label</span> <span class="o">=</span> <span class="n">Y_test</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+
+<span class="c1"># Test complaints with none of our target labels</span>
+<span class="n">no_target_label</span> <span class="o">=</span> <span class="o">~</span><span class="n">has_target_label</span>
+
+<span class="n">diagnostics</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"Metric"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"Test complaints with selected labels"</span><span class="p">,</span>
+        <span class="s2">"Test complaints with no selected labels"</span><span class="p">,</span>
+        <span class="s2">"Exact match — all complaints"</span><span class="p">,</span>
+        <span class="s2">"Exact match — complaints with selected labels"</span><span class="p">,</span>
+        <span class="s2">"Correct no-label prediction rate"</span><span class="p">,</span>
+        <span class="s2">"At least one true label recovered"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="s2">"Value"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="nb">int</span><span class="p">(</span><span class="n">has_target_label</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+        <span class="nb">int</span><span class="p">(</span><span class="n">no_target_label</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+
+        <span class="n">accuracy_score</span><span class="p">(</span>
+            <span class="n">Y_test</span><span class="p">,</span>
+            <span class="n">test_predictions</span>
+        <span class="p">),</span>
+
+        <span class="n">accuracy_score</span><span class="p">(</span>
+            <span class="n">Y_test</span><span class="p">[</span><span class="n">has_target_label</span><span class="p">],</span>
+            <span class="n">test_predictions</span><span class="p">[</span><span class="n">has_target_label</span><span class="p">]</span>
+        <span class="p">),</span>
+
+        <span class="nb">float</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">test_predictions</span><span class="p">[</span><span class="n">no_target_label</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="p">),</span>
+
+        <span class="nb">float</span><span class="p">(</span>
+            <span class="p">(</span>
+                <span class="p">(</span><span class="n">Y_test</span><span class="p">[</span><span class="n">has_target_label</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="o">&amp;</span> <span class="p">(</span><span class="n">test_predictions</span><span class="p">[</span><span class="n">has_target_label</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="p">),</span>
+    <span class="p">]</span>
+<span class="p">})</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">diagnostics</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Additional test diagnostics completed."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>Test complaints with selected labels</td>
+<td>7737.000000</td>
+</tr>
+<tr>
+<th>1</th>
+<td>Test complaints with no selected labels</td>
+<td>2769.000000</td>
+</tr>
+<tr>
+<th>2</th>
+<td>Exact match — all complaints</td>
+<td>0.549971</td>
+</tr>
+<tr>
+<th>3</th>
+<td>Exact match — complaints with selected labels</td>
+<td>0.530955</td>
+</tr>
+<tr>
+<th>4</th>
+<td>Correct no-label prediction rate</td>
+<td>0.603106</td>
+</tr>
+<tr>
+<th>5</th>
+<td>At least one true label recovered</td>
+<td>0.844513</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Additional test diagnostics completed.
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cf3e6bb5">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">diagnostics</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+    <span class="n">RESULTS_DIR</span> <span class="o">/</span> <span class="s2">"additional_test_diagnostics.csv"</span><span class="p">,</span>
+    <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Additional diagnostic saved successfully."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Additional diagnostic saved successfully.
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
 </main>
 </body>
 </html>

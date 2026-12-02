@@ -9945,6 +9945,465 @@ Annotation template: d:\UNIDEB\S3\Text and web mining\text-web-mining-project\da
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=399cd4c3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<hr/>
+<h3 id="ANOTATION">ANOTATION<a class="anchor-link" href="#ANOTATION">¶</a></h3>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=62c0d7a1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">template_path</span> <span class="o">=</span> <span class="n">RESULTS_DIR</span> <span class="o">/</span> <span class="s2">"manual_annotation_template.csv"</span>
+<span class="n">out_path</span> <span class="o">=</span> <span class="n">RESULTS_DIR</span> <span class="o">/</span> <span class="s2">"manual_judgments_completed.csv"</span>
+
+<span class="n">text_by_id</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"complaint_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">),</span> <span class="n">df</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]))</span>
+
+<span class="c1"># Resume if you already started</span>
+<span class="n">template</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
+    <span class="n">out_path</span> <span class="k">if</span> <span class="n">out_path</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="n">template_path</span><span class="p">,</span>
+    <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s2">"query_id"</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">"candidate_id"</span><span class="p">:</span> <span class="nb">str</span><span class="p">}</span>
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">template</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"relevance"</span><span class="p">]):</span>
+        <span class="k">continue</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">--- Pair </span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">template</span><span class="p">)</span><span class="si">}</span><span class="s2"> ---"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"QUERY:    "</span><span class="p">,</span> <span class="n">text_by_id</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"query_id"</span><span class="p">]][:</span><span class="mi">600</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"CANDIDATE:"</span><span class="p">,</span> <span class="n">text_by_id</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"candidate_id"</span><span class="p">]][:</span><span class="mi">600</span><span class="p">])</span>
+
+    <span class="n">answer</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Rating 0 / 1 / 2 (q to stop): "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">answer</span> <span class="o">==</span> <span class="s2">"q"</span><span class="p">:</span>
+        <span class="k">break</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">"relevance"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">answer</span><span class="p">)</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">out_path</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Done:"</span><span class="p">,</span> <span class="n">template</span><span class="p">[</span><span class="s2">"relevance"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">template</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>
+--- Pair 1 of 96 ---
+QUERY:     my steering locked up as i was driving i was making a left hand turn and it would barely turn as i straightened the steering wheel it was still extremely difficult to turn i managed to get it pulled in to the gas station and turned off the motor to pump my gas it did fine after i cranked it back up
+CANDIDATE: i was stopped at a traffic light and could feel the steering wheel tighten like it was locking up when the light turned to green i made a left hand turn and had no power in the steering wheel i manually turned wheel as hard as i could and drifted across road with very little control because it was extremely difficult to turn steering wheel i pulled drifted the car off the road in a diagonal direction because it was too difficult to truly make a direct turn or pullover the power steering indicator light came on i turned vehicle off after i drifted to a safe spot and when turned it back on the s
+
+--- Pair 2 of 96 ---
+QUERY:     my steering locked up as i was driving i was making a left hand turn and it would barely turn as i straightened the steering wheel it was still extremely difficult to turn i managed to get it pulled in to the gas station and turned off the motor to pump my gas it did fine after i cranked it back up
+CANDIDATE: was driving and power steering went out then came back on almost caused me to go into a ditch as i was making a left turn barely even turned the wheel
+
+--- Pair 3 of 96 ---
+QUERY:     my steering locked up as i was driving i was making a left hand turn and it would barely turn as i straightened the steering wheel it was still extremely difficult to turn i managed to get it pulled in to the gas station and turned off the motor to pump my gas it did fine after i cranked it back up
+CANDIDATE: went to turn left at barely 5mph and steering locked up with my front wheels pushed outside of wheel well driver wheel passenger is facing in causing a collision steering wheel wonâ t turn at all now
+
+--- Pair 4 of 96 ---
+QUERY:     my steering locked up as i was driving i was making a left hand turn and it would barely turn as i straightened the steering wheel it was still extremely difficult to turn i managed to get it pulled in to the gas station and turned off the motor to pump my gas it did fine after i cranked it back up
+CANDIDATE: i was driving down the road all the sudden my check engine light turned on in my steering locked up i pulled to a middle lane since it was in a very busy road and shut my car off and tried to turn it back on and it started shaking again turn the car off let it sit for a little bit try to turn it on and it started shaking again try to third time i was able to drive it home the steering wheel unlocked and drove it home fine but the check engine light was on the whole time
+
+--- Pair 5 of 96 ---
+QUERY:     my steering locked up as i was driving i was making a left hand turn and it would barely turn as i straightened the steering wheel it was still extremely difficult to turn i managed to get it pulled in to the gas station and turned off the motor to pump my gas it did fine after i cranked it back up
+CANDIDATE: as i was driving home my steering wheel locked and became very difficult to turn it after i made it home my car did not turn back on and my battery is only a few months old
+
+--- Pair 6 of 96 ---
+QUERY:     my steering locked up as i was driving i was making a left hand turn and it would barely turn as i straightened the steering wheel it was still extremely difficult to turn i managed to get it pulled in to the gas station and turned off the motor to pump my gas it did fine after i cranked it back up
+CANDIDATE: while backing up in my parking space my car completly shut off the steering was locked and the car would not start back up i had to disconnect the battery to get it to restart
+
+--- Pair 7 of 96 ---
+QUERY:     my steering locked up as i was driving i was making a left hand turn and it would barely turn as i straightened the steering wheel it was still extremely difficult to turn i managed to get it pulled in to the gas station and turned off the motor to pump my gas it did fine after i cranked it back up
+CANDIDATE: i left work and everything was working fine no trouble steering or anything i stopped to get gas and turned off the car when i was done and started the car back up lights turned on the dash and my steering wheel would not move it was saying service electric power steering now i did not have any problems before and now it just quit working out of nowhere so i was parked when it quit working
+
+--- Pair 8 of 96 ---
+QUERY:     the contact owns a 2011 ford escape the contact stated while his daughter was driving 30 mph the steering wheel became difficult to turn the contact stated no warning light was illuminated the driver was able to park on the side of the road for a short time and was able to drive to the contactâ s residence the contact had also experienced the failure on 12 21 2021 the contact drove to the dealer in another vehicle and made them aware of the failure the vehicle was not diagnosed or repaired upon investigation the contact associated the failure with nhtsa campaign number 14v284000 steering howev
+CANDIDATE: the contact owns a 2011 ford escape the contact stated while driving 50 mph the steering wheel became difficult to turn the contact stated no warning light was illuminated the contact was able to park on the side of the roadway and restarted the vehicle the contact was able to drive to her residence the contact took the vehicle to an independent mechanic and was informed that the power steering fluid needed to be added to the vehicle the vehicle was not repaired the contact called the local dealer and made them aware of the failure the vehicle was not repaired upon investigation the contact as
+
+--- Pair 9 of 96 ---
+QUERY:     the contact owns a 2011 ford escape the contact stated while his daughter was driving 30 mph the steering wheel became difficult to turn the contact stated no warning light was illuminated the driver was able to park on the side of the road for a short time and was able to drive to the contactâ s residence the contact had also experienced the failure on 12 21 2021 the contact drove to the dealer in another vehicle and made them aware of the failure the vehicle was not diagnosed or repaired upon investigation the contact associated the failure with nhtsa campaign number 14v284000 steering howev
+CANDIDATE: tl the contact owns a 2009 ford escape the contact stated while driving 40 mph the steering wheel became difficult to turn the contact stated that the power steering assist warning light was illuminated the vehicle was not diagnosed nor repaired a dealer was not contacted upon investigation the contact associated the failure with nhtsa campaign number 14v284000 steering however the vin was not included the manufacturer had been informed of failure the failure mileage was approximately 140 000
+
+--- Pair 10 of 96 ---
+QUERY:     the contact owns a 2011 ford escape the contact stated while his daughter was driving 30 mph the steering wheel became difficult to turn the contact stated no warning light was illuminated the driver was able to park on the side of the road for a short time and was able to drive to the contactâ s residence the contact had also experienced the failure on 12 21 2021 the contact drove to the dealer in another vehicle and made them aware of the failure the vehicle was not diagnosed or repaired upon investigation the contact associated the failure with nhtsa campaign number 14v284000 steering howev
+CANDIDATE: the contact owns a 2011 ford flex the contact stated while reversing and make a right turn the steering wheel became difficult to turn the contact stated no warning light was illuminated the contact was able to drive to her residence the contact called the local dealer and made them aware of the failure the vehicle was not diagnosed or repaired the contact called a second local dealer allan vigil ford morrow ga 30260 and made them aware of the failure the vehicle was not diagnosed or repaired the manufacturer had been informed of the failure the failure mileage was approximately 192 000
+
+--- Pair 11 of 96 ---
+QUERY:     the contact owns a 2011 ford escape the contact stated while his daughter was driving 30 mph the steering wheel became difficult to turn the contact stated no warning light was illuminated the driver was able to park on the side of the road for a short time and was able to drive to the contactâ s residence the contact had also experienced the failure on 12 21 2021 the contact drove to the dealer in another vehicle and made them aware of the failure the vehicle was not diagnosed or repaired upon investigation the contact associated the failure with nhtsa campaign number 14v284000 steering howev
+CANDIDATE: the contact owns a 2011 ford flex the contact stated while her husband was driving at an undisclosed speed and making a turn the steering wheel seized the contact stated no warning light was illuminated the driver shifted to park p turned off and restarted the vehicle to reset the steering wheel the contact was able to continue to drive to his destination the contact stated that her husband had experienced the failure several times on different occasions the contact called the local dealer and made them aware of the failure the vehicle was not diagnosed nor repaired upon investigation the cont
+
+--- Pair 12 of 96 ---
+QUERY:     the contact owns a 2011 ford escape the contact stated while his daughter was driving 30 mph the steering wheel became difficult to turn the contact stated no warning light was illuminated the driver was able to park on the side of the road for a short time and was able to drive to the contactâ s residence the contact had also experienced the failure on 12 21 2021 the contact drove to the dealer in another vehicle and made them aware of the failure the vehicle was not diagnosed or repaired upon investigation the contact associated the failure with nhtsa campaign number 14v284000 steering howev
+CANDIDATE: the contact owns a 2009 mazda mazda6 the contact stated that the air bag warning light was illuminated the contact called the local dealer and made them aware of the failure the vehicle was not diagnosed or repaired upon investigation the contact associated the failure with nhtsa campaign number 16v594000 air bags however the vin was not included the manufacturer had not been informed of the failure the failure mileage was approximately 165 000
+
+--- Pair 13 of 96 ---
+QUERY:     the contact owns a 2011 ford escape the contact stated while his daughter was driving 30 mph the steering wheel became difficult to turn the contact stated no warning light was illuminated the driver was able to park on the side of the road for a short time and was able to drive to the contactâ s residence the contact had also experienced the failure on 12 21 2021 the contact drove to the dealer in another vehicle and made them aware of the failure the vehicle was not diagnosed or repaired upon investigation the contact associated the failure with nhtsa campaign number 14v284000 steering howev
+CANDIDATE: the contact owns a 2013 lincoln mks the contact stated that after starting the vehicle the steering wheel became difficult to turn while attempting to reverse the vehicle the contact stated that the power steering assist warning light was illuminated the contact took the vehicle to the local dealer however the vehicle was not diagnosed or repaired upon investigation the contact associated the failure with nhtsa campaign number 15v340000 steering however the vin was not included the manufacturer had been informed of the failure the failure mileage was approximately 94 000
+
+--- Pair 14 of 96 ---
+QUERY:     i was not speeding but i did hit my brakes because i was about to miss my exit and my air bag just exploded
+CANDIDATE: i simply was driving on the freeway in the slow lane about to get off my exit and my passenger window exploded glass went everywhere
+
+--- Pair 15 of 96 ---
+QUERY:     i was not speeding but i did hit my brakes because i was about to miss my exit and my air bag just exploded
+CANDIDATE: when i m driving the car i notice that my air bag light says that my air bag is off this will be the 11th recall and it has not got fixed yet
+
+--- Pair 16 of 96 ---
+QUERY:     i was not speeding but i did hit my brakes because i was about to miss my exit and my air bag just exploded
+CANDIDATE: i hit a curb while i was turning and i my air bag light and seatbelt light turned on my passenger air bag wonâ t turn back to on even when someone is sitting in and my seatbelt light wonâ t turn off nothing was deployed when i hit the curb just the lights turning on
+
+--- Pair 17 of 96 ---
+QUERY:     i was not speeding but i did hit my brakes because i was about to miss my exit and my air bag just exploded
+CANDIDATE: i was in a accident i got t bone my air bag did not deploy having to go to hospital to have surgery dt
+
+--- Pair 18 of 96 ---
+QUERY:     i was not speeding but i did hit my brakes because i was about to miss my exit and my air bag just exploded
+CANDIDATE: driver s seat belt locked up so i was unable to wear it i hit a deer tried to swerve to miss it and my car was shaking uncontrollably
+
+--- Pair 19 of 96 ---
+QUERY:     i was not speeding but i did hit my brakes because i was about to miss my exit and my air bag just exploded
+CANDIDATE: hey i run over a pothole and my tire went flat and then the air bag just came out thatâ s not supposed to happen just from a flat tire thatâ s a safety hazard
+
+--- Pair 20 of 96 ---
+QUERY:     i was not speeding but i did hit my brakes because i was about to miss my exit and my air bag just exploded
+CANDIDATE: i was just pulling out of my driveway and it broke open air bag has not deployed but driver side head rest air bag compartment sounded like a small explosion but it broke open there was no accident i did not hit anything just did it on it s own
+
+--- Pair 21 of 96 ---
+QUERY:     i was not speeding but i did hit my brakes because i was about to miss my exit and my air bag just exploded
+CANDIDATE: i was t boned in my driver side from a driver ran a red light and my air bags did not deploy with that my head hit the driver side window
+
+--- Pair 22 of 96 ---
+QUERY:     driver and passenger head rest airbags went off while car was sitting idle this can cause damage to head and neck while driving
+CANDIDATE: i was sitting in passenger seat talk to my family vehicle was in parking and the head rest popped open causing my head to jerk forward no one touched head rest it just popped open
+
+--- Pair 23 of 96 ---
+QUERY:     driver and passenger head rest airbags went off while car was sitting idle this can cause damage to head and neck while driving
+CANDIDATE: on 2024 my wife son and i were sitting at a stop light on at approximately 16 40 hours when we heard a loud pop in the vehicle and my wife s head was pushed forward by the passenger side seat head rest causing pain to my wife s head and neck and shoulder muscles upon inspection of the head rest it had become separated in the middle pictures attached vehicle is equipped with the active head restraint system my wife has not received medical attention yet but is quite sore this morning we will contact our dealer to replace the head rest and the driver s side head rest and request the defective he
+
+--- Pair 24 of 96 ---
+QUERY:     driver and passenger head rest airbags went off while car was sitting idle this can cause damage to head and neck while driving
+CANDIDATE: my parents involved to an accident my mom s head and my dad s rips and neck get injured send to hospital with the police report we believe that the airbags should deployed
+
+--- Pair 25 of 96 ---
+QUERY:     driver and passenger head rest airbags went off while car was sitting idle this can cause damage to head and neck while driving
+CANDIDATE: while driving i heard a pop behind me i realized when i got home that the head rest had broken
+
+--- Pair 26 of 96 ---
+QUERY:     driver and passenger head rest airbags went off while car was sitting idle this can cause damage to head and neck while driving
+CANDIDATE: my 8 year old son leaned with his hand on the back of the driver side head rest the head rest released shooting forward upon trying to reset the headrest i noticed the plastic piece needed to hold the spring mount to lock it was broke thus not allowing me to reset the headrest the car was parked and off while this happened
+
+--- Pair 27 of 96 ---
+QUERY:     driver and passenger head rest airbags went off while car was sitting idle this can cause damage to head and neck while driving
+CANDIDATE: faulty active head restraints in both front driver and passenger seats causing both units to deploy while driving causing my driver to temporarily lose control of the vehicle
+
+--- Pair 28 of 96 ---
+QUERY:     driver and passenger head rest airbags went off while car was sitting idle this can cause damage to head and neck while driving
+CANDIDATE: my car had faulty camshaft position sensors which would cause the engine to randomly stall and shut off while driving
+
+--- Pair 29 of 96 ---
+QUERY:     driver and passenger head rest airbags went off while car was sitting idle this can cause damage to head and neck while driving
+CANDIDATE: driver side windshield trim came off while driving on freeway at 70mph we saw something fly off and pulled over to check and the trim was gone donâ t know what happened to trim praying it didnâ t damage anyone elseâ s car or cause an accident
+
+--- Pair 30 of 96 ---
+QUERY:     driver and passenger head rest airbags went off while car was sitting idle this can cause damage to head and neck while driving
+CANDIDATE: a large portion of the car s hood carbon laminate has ripped off and is surely to continue to tear and fly off while driving
+
+--- Pair 31 of 96 ---
+QUERY:     driver and passenger head rest airbags went off while car was sitting idle this can cause damage to head and neck while driving
+CANDIDATE: car is not holding oil it acts like it s gonna cut off while driving and it jerking was diagnosed with colitic converter p0604
+
+--- Pair 32 of 96 ---
+QUERY:     we experienced engine failure of a 2013 hyundai tucson on 2 20 24 there were no warning lights displayed on the instrument panel there was an unidentified noise and a loss of power compression we are in the process of learning the difference between a service campaign and a recall notification and i canâ t say we understand it yet we were not notified nor aware of potential engine failure issues the research weâ ve been able to obtain regarding service campaign 966 â sc966â appears to exclude the 2013 tucson model unless it has a theta ii engine the service department at dick smith hyundai sta
+CANDIDATE: to national highway traffic safety administration nhtsa subject engine failure in 2017 ford escape titanium at 137 000 miles â known issue not under recall make model 2017 ford escape titanium vin mileage at failure 137 000 miles i am filing this complaint to report a complete engine failure in our 2017 ford escape titanium at only 137 000 miles we have been informed by the ford dealership service department that the engine must be replaced at a cost of approximately 9 000 this is despite the fact that the vehicle has been perfectly maintained and no prior engine issues the dealership clearly 
+
+--- Pair 33 of 96 ---
+QUERY:     we experienced engine failure of a 2013 hyundai tucson on 2 20 24 there were no warning lights displayed on the instrument panel there was an unidentified noise and a loss of power compression we are in the process of learning the difference between a service campaign and a recall notification and i canâ t say we understand it yet we were not notified nor aware of potential engine failure issues the research weâ ve been able to obtain regarding service campaign 966 â sc966â appears to exclude the 2013 tucson model unless it has a theta ii engine the service department at dick smith hyundai sta
+CANDIDATE: the 2 0l engine catastrophically failed during normal highway driving consistent with a thrown connecting rod the vehicle suddenly lost power on a roadway with tractor trailer traffic the driver and a child passenger narrowly avoided being struck by a semi truck before the vehicle could be brought to a safe stop no prior warning lamps no check engine light no abnormal noises and no indications of any kind preceded the failure the failed engine is currently at a hyundai dealership and is available for inspection the dealer has confirmed catastrophic engine failure and submitted an engine replac
+
+--- Pair 34 of 96 ---
+QUERY:     we experienced engine failure of a 2013 hyundai tucson on 2 20 24 there were no warning lights displayed on the instrument panel there was an unidentified noise and a loss of power compression we are in the process of learning the difference between a service campaign and a recall notification and i canâ t say we understand it yet we were not notified nor aware of potential engine failure issues the research weâ ve been able to obtain regarding service campaign 966 â sc966â appears to exclude the 2013 tucson model unless it has a theta ii engine the service department at dick smith hyundai sta
+CANDIDATE: on on our 2023 rogue with only 9100 miles on it suffered complete engine failure while driving the highway the car had been operating for about 10 minutes and we had just onboarded the freeway entrance and after about a mile at normal highway speeds with no warning the engine started making loud knocking sounds and there was a immediate loss of motive power this occurred during heavy traffic and was a close call with drivers behind the car if the car had been in the left most or middle lanes of the highway it is likely the car would have not made it off the middle of the highway and it likely 
+
+--- Pair 35 of 96 ---
+QUERY:     we experienced engine failure of a 2013 hyundai tucson on 2 20 24 there were no warning lights displayed on the instrument panel there was an unidentified noise and a loss of power compression we are in the process of learning the difference between a service campaign and a recall notification and i canâ t say we understand it yet we were not notified nor aware of potential engine failure issues the research weâ ve been able to obtain regarding service campaign 966 â sc966â appears to exclude the 2013 tucson model unless it has a theta ii engine the service department at dick smith hyundai sta
+CANDIDATE: my husband and i were driving through a busy section of town and all of a sudden our suv completely lost power dying on the side of the road we never had a check engine light or anything come on when we had it towed to the dealership we were informed our engine had locked up apparently there was a product upgrade that should have alerted us that our engine was going out but we were not notified by kia of the knock system upgrade nor were we informed that as the second owners of the vehicle in order to receive such notifications from kia we needed to contact them and let them know we were the n
+
+--- Pair 36 of 96 ---
+QUERY:     we experienced engine failure of a 2013 hyundai tucson on 2 20 24 there were no warning lights displayed on the instrument panel there was an unidentified noise and a loss of power compression we are in the process of learning the difference between a service campaign and a recall notification and i canâ t say we understand it yet we were not notified nor aware of potential engine failure issues the research weâ ve been able to obtain regarding service campaign 966 â sc966â appears to exclude the 2013 tucson model unless it has a theta ii engine the service department at dick smith hyundai sta
+CANDIDATE: i am writing to formally request reconsideration of a denied warranty claim regarding my son s 2016 hyundai sonata which recently suffered complete engine failure and hyundai has denied the vehicle is equipped with the theta ii engine which is widely known to be associated with engine failure risks and is covered under hyundaiâ s extended warranty program despite this my warranty claim was denied due to the fact that two recall related services were not completed i would like to respectfully challenge this decision for the following reasons the engine failure is consistent with the known defec
+
+--- Pair 37 of 96 ---
+QUERY:     we experienced engine failure of a 2013 hyundai tucson on 2 20 24 there were no warning lights displayed on the instrument panel there was an unidentified noise and a loss of power compression we are in the process of learning the difference between a service campaign and a recall notification and i canâ t say we understand it yet we were not notified nor aware of potential engine failure issues the research weâ ve been able to obtain regarding service campaign 966 â sc966â appears to exclude the 2013 tucson model unless it has a theta ii engine the service department at dick smith hyundai sta
+CANDIDATE: pulled up to a stop sign the engine shutoff and would not restart had the vehicle towed to the dealership received a call that the engine will need to be replaced the code is a p0016 same code as the other 6 2 l87 gm motors but is not currently under the recall they found no metal in the oil pan and the engine only has compression on cylinders 2 8 make no mechanical sense before this i had no engine lights i had no oil burning i had no smell of oil and the truck ran fine no loss of power or any other issues
+
+--- Pair 38 of 96 ---
+QUERY:     we experienced engine failure of a 2013 hyundai tucson on 2 20 24 there were no warning lights displayed on the instrument panel there was an unidentified noise and a loss of power compression we are in the process of learning the difference between a service campaign and a recall notification and i canâ t say we understand it yet we were not notified nor aware of potential engine failure issues the research weâ ve been able to obtain regarding service campaign 966 â sc966â appears to exclude the 2013 tucson model unless it has a theta ii engine the service department at dick smith hyundai sta
+CANDIDATE: this car has an oil consumption problem but volvo advises it will not repair other similar models have similar oil consumption problems that are the subject of recall this was also subject of class action lawsuit we have had to spend hundreds out of pocket to repair why is not this model year in the recall other years same engine before and after this are subject of recall
+
+--- Pair 39 of 96 ---
+QUERY:     we experienced engine failure of a 2013 hyundai tucson on 2 20 24 there were no warning lights displayed on the instrument panel there was an unidentified noise and a loss of power compression we are in the process of learning the difference between a service campaign and a recall notification and i canâ t say we understand it yet we were not notified nor aware of potential engine failure issues the research weâ ve been able to obtain regarding service campaign 966 â sc966â appears to exclude the 2013 tucson model unless it has a theta ii engine the service department at dick smith hyundai sta
+CANDIDATE: we took our 2013 kia optima 4d ex to the local kia dealership for diagnosis of what we perceived to be a knock engine sensor issue we delivered the vehicle at 0920 5 july 2024 the vehicle sat at the dealership for 4 weeks waiting for the diagnosis which was ultimately that the engine needed to be replaced under warranty on 16 august 2024 after so many calls to the dealership spradley kia pueblo and kia customer support we were informed that the service ticket was closed no reason for it to be closed just closed warranty work not complete no offer to complete any of the other recalls on the veh
+
+--- Pair 40 of 96 ---
+QUERY:     we experienced engine failure of a 2013 hyundai tucson on 2 20 24 there were no warning lights displayed on the instrument panel there was an unidentified noise and a loss of power compression we are in the process of learning the difference between a service campaign and a recall notification and i canâ t say we understand it yet we were not notified nor aware of potential engine failure issues the research weâ ve been able to obtain regarding service campaign 966 â sc966â appears to exclude the 2013 tucson model unless it has a theta ii engine the service department at dick smith hyundai sta
+CANDIDATE: while driving home from work on a busy highway the vehicle engine stopped without a warning no noises no warning lights nothing i am fortunate that i was in traffic and no one was behind me driving the normal 50 mph speed limit or i would have been severely injured i was able to pull the car to the side of the road the car would not turn over when pressing the ignition switch the car was towed to a local repair shop and they thought it to be the starter so that was replaced they got the car to start but it only ran with a very loud noise coming from the engine for approximately 20 minutes the 
+
+--- Pair 41 of 96 ---
+QUERY:     the contact owns a 2020 ford explorer the contact stated while driving 75 mph the sunroof fractured without impact additionally the fractured glass fell onto the contact and all over the interior of the vehicle the contact sustained cuts from the fractured glass the contact had not received medical treatment the vehicle was not diagnosed or repaired by an independent mechanic or the dealer the manufacturer was not made aware of the failure the failure mileage was approximately 109 000
+CANDIDATE: the contact owns a 2025 toyota rav4 hybrid the contact stated that while the vehicle was parked the rear passengerâ s side door glass fractured without impact the vehicle was not diagnosed or repaired by an independent mechanic or the dealer the dealer was made aware of the failure the manufacturer was made aware of the failure the failure mileage was approximately 2 243
+
+--- Pair 42 of 96 ---
+QUERY:     the contact owns a 2020 ford explorer the contact stated while driving 75 mph the sunroof fractured without impact additionally the fractured glass fell onto the contact and all over the interior of the vehicle the contact sustained cuts from the fractured glass the contact had not received medical treatment the vehicle was not diagnosed or repaired by an independent mechanic or the dealer the manufacturer was not made aware of the failure the failure mileage was approximately 109 000
+CANDIDATE: the contact owns a 2005 ford explorer the contact stated that while starting the vehicle the vehicle independently jerked forward additionally the check engine warning light illuminated the vehicle was not diagnosed or repaired by an independent mechanic or dealer the manufacturer was not made aware of the failure the failure mileage was approximately 179 000
+
+--- Pair 43 of 96 ---
+QUERY:     the contact owns a 2020 ford explorer the contact stated while driving 75 mph the sunroof fractured without impact additionally the fractured glass fell onto the contact and all over the interior of the vehicle the contact sustained cuts from the fractured glass the contact had not received medical treatment the vehicle was not diagnosed or repaired by an independent mechanic or the dealer the manufacturer was not made aware of the failure the failure mileage was approximately 109 000
+CANDIDATE: the contact owns a 2014 ford focus the contact stated that while reversing the back over prevention camera was inoperable the contact stated that the â camera unavailableâ message was displayed the vehicle was not diagnosed or repaired by an independent mechanic or dealer the manufacturer was not made aware of the failure the failure mileage was approximately 109 688
+
+--- Pair 44 of 96 ---
+QUERY:     the contact owns a 2020 ford explorer the contact stated while driving 75 mph the sunroof fractured without impact additionally the fractured glass fell onto the contact and all over the interior of the vehicle the contact sustained cuts from the fractured glass the contact had not received medical treatment the vehicle was not diagnosed or repaired by an independent mechanic or the dealer the manufacturer was not made aware of the failure the failure mileage was approximately 109 000
+CANDIDATE: the contact owns a 2019 ford f 150 the contact stated that the driver s side air bag cover had fractured the contact stated that the air bag cover was fractured through the middle the vehicle was not diagnosed or repaired by an independent mechanic or the dealer the dealer was contacted and made aware of the failure the contact was informed that the repair was not covered under recall the manufacturer was not made aware of the failure the failure mileage was approximately 97 000
+
+--- Pair 45 of 96 ---
+QUERY:     the contact owns a 2020 ford explorer the contact stated while driving 75 mph the sunroof fractured without impact additionally the fractured glass fell onto the contact and all over the interior of the vehicle the contact sustained cuts from the fractured glass the contact had not received medical treatment the vehicle was not diagnosed or repaired by an independent mechanic or the dealer the manufacturer was not made aware of the failure the failure mileage was approximately 109 000
+CANDIDATE: the contact owns a 2021 cadillac ct5 the contact stated while driving at approximately 72 mph there was a loud noise inside the cabin the contact became aware that the sunroof had shattered without impact the vehicle was not diagnosed or repaired by an independent mechanic or local dealer the manufacturer was not made aware of the failure the failure mileage was approximately 35 100
+
+--- Pair 46 of 96 ---
+QUERY:     the contact owns a 2020 ford explorer the contact stated while driving 75 mph the sunroof fractured without impact additionally the fractured glass fell onto the contact and all over the interior of the vehicle the contact sustained cuts from the fractured glass the contact had not received medical treatment the vehicle was not diagnosed or repaired by an independent mechanic or the dealer the manufacturer was not made aware of the failure the failure mileage was approximately 109 000
+CANDIDATE: the contact owns a 2021 tesla model y the contact stated while driving 55 65 mph the vehicle experienced phantom braking the vehicle was not diagnosed or repaired by an independent mechanic or the dealer the manufacturer was not made aware of the failure the failure mileage was approximately 22 000
+
+--- Pair 47 of 96 ---
+QUERY:     the contact owns a 2020 ford explorer the contact stated while driving 75 mph the sunroof fractured without impact additionally the fractured glass fell onto the contact and all over the interior of the vehicle the contact sustained cuts from the fractured glass the contact had not received medical treatment the vehicle was not diagnosed or repaired by an independent mechanic or the dealer the manufacturer was not made aware of the failure the failure mileage was approximately 109 000
+CANDIDATE: the contact owns a 2022 ford f 150 the contact stated while the vehicle was parked there was rainwater entering the interior of the vehicle on the front driver s side the contact noticed the rainwater entering from behind the dashboard onto the front driver s side floor mat the vehicle was not diagnosed or repaired by an independent mechanic or the dealer the manufacturer was not made aware of the failure the failure mileage was approximately 66 000
+
+--- Pair 48 of 96 ---
+QUERY:     strong gasoline odor in the back of the car after filling up the tank dealership confirmed that the tank needs to be replaced this issue was covered at some point but was never done to this specific car vrtc dcd 3206 i purchased the car a few weeks ago and was told by mb that the previous owner refused to do the fix service the problem is still there the cabin has an incredibly strong odor of gasoline if the fix was offered at some point and was never done why cant they perform it now quote for fix attached
+CANDIDATE: after filling the car with gasoline i get a strong odor of gasoline in the cabin of the car after the fuel level gets to about 7 8 full the issue goes away after further inspection the odor seems to be strongest in the passenger side aft wheel well excessive fuel vapors are harmful to people and could cause explosion or fire
+
+--- Pair 49 of 96 ---
+QUERY:     strong gasoline odor in the back of the car after filling up the tank dealership confirmed that the tank needs to be replaced this issue was covered at some point but was never done to this specific car vrtc dcd 3206 i purchased the car a few weeks ago and was told by mb that the previous owner refused to do the fix service the problem is still there the cabin has an incredibly strong odor of gasoline if the fix was offered at some point and was never done why cant they perform it now quote for fix attached
+CANDIDATE: upon filling up my gas tank there is a strong odor of gasoline this becomes really bad when parked in my garage we have 2 small children so want to solve this as soon as possible
+
+--- Pair 50 of 96 ---
+QUERY:     strong gasoline odor in the back of the car after filling up the tank dealership confirmed that the tank needs to be replaced this issue was covered at some point but was never done to this specific car vrtc dcd 3206 i purchased the car a few weeks ago and was told by mb that the previous owner refused to do the fix service the problem is still there the cabin has an incredibly strong odor of gasoline if the fix was offered at some point and was never done why cant they perform it now quote for fix attached
+CANDIDATE: have fuel leaking from the drivers side tank not always just when i fill up the tank when i walk into the garage there is a strong odor of gas and when i take a look under the car there is a stain under the left side fuel tank i lifted the back end off the car on jack stands and i could see drops of fuel coming from the cover when i took the cover off for a closer look the cover was soaked in gasoline ive had the car for a few years now but i dont drive it much i believe it was like this with the previous owner as well
+
+--- Pair 51 of 96 ---
+QUERY:     strong gasoline odor in the back of the car after filling up the tank dealership confirmed that the tank needs to be replaced this issue was covered at some point but was never done to this specific car vrtc dcd 3206 i purchased the car a few weeks ago and was told by mb that the previous owner refused to do the fix service the problem is still there the cabin has an incredibly strong odor of gasoline if the fix was offered at some point and was never done why cant they perform it now quote for fix attached
+CANDIDATE: very strong gasoline odor after filling tank noticed strong odor in our garage and found a large puddle of gas under car directly beneath the rear passenger side seat upon investigation discovered there is a secondary fuel pump at that location that is prone to cracking leaking the exhaust system is also located on the right side of the vehicle which causes even greater concern for possibility of fire i have seen many other complaints of the same nature and would like a logical explanation as to why there has been no recall for this extreme safety issue is it because no one had been killed by 
+
+--- Pair 52 of 96 ---
+QUERY:     strong gasoline odor in the back of the car after filling up the tank dealership confirmed that the tank needs to be replaced this issue was covered at some point but was never done to this specific car vrtc dcd 3206 i purchased the car a few weeks ago and was told by mb that the previous owner refused to do the fix service the problem is still there the cabin has an incredibly strong odor of gasoline if the fix was offered at some point and was never done why cant they perform it now quote for fix attached
+CANDIDATE: strong fuel smell coming from the gas tank after filling the tank full i have replaced the gas cap it happens when the tank is over 1 2 full
+
+--- Pair 53 of 96 ---
+QUERY:     strong gasoline odor in the back of the car after filling up the tank dealership confirmed that the tank needs to be replaced this issue was covered at some point but was never done to this specific car vrtc dcd 3206 i purchased the car a few weeks ago and was told by mb that the previous owner refused to do the fix service the problem is still there the cabin has an incredibly strong odor of gasoline if the fix was offered at some point and was never done why cant they perform it now quote for fix attached
+CANDIDATE: the oil pump failed causing the car to die while on the interstate there was no prior signs nor warnings to this issue and it caused the engine to lock up meaning that the engine now needs to be replaced this is not unheard of with hyundaiâ s
+
+--- Pair 54 of 96 ---
+QUERY:     strong gasoline odor in the back of the car after filling up the tank dealership confirmed that the tank needs to be replaced this issue was covered at some point but was never done to this specific car vrtc dcd 3206 i purchased the car a few weeks ago and was told by mb that the previous owner refused to do the fix service the problem is still there the cabin has an incredibly strong odor of gasoline if the fix was offered at some point and was never done why cant they perform it now quote for fix attached
+CANDIDATE: i have reported multiple times that the car suddenly brakes in the middle of the express way with no apparent reason this issue is known as phantom braking tesla postponed the diagnosis of the car multiple times and i was told by the service department that the problem was going to be fixed by replacing the radars when i left the car on may 16 which they did not do the last events of phantom braking occurred multiple times and even i continued stepping on the accelerator the car continued to engaging with the emergency braking this is a safety issue and the company has failed to fix it
+
+--- Pair 55 of 96 ---
+QUERY:     strong gasoline odor in the back of the car after filling up the tank dealership confirmed that the tank needs to be replaced this issue was covered at some point but was never done to this specific car vrtc dcd 3206 i purchased the car a few weeks ago and was told by mb that the previous owner refused to do the fix service the problem is still there the cabin has an incredibly strong odor of gasoline if the fix was offered at some point and was never done why cant they perform it now quote for fix attached
+CANDIDATE: the car has 45 000 and started burning oil the car is in brand new condition and well under mileage for an issue of such to be occurring took to car dealership where purchased and was told 8 500 fix
+
+--- Pair 56 of 96 ---
+QUERY:     the rear right wheel well area where the shock absorber attaches to the frame of the vehicle busted out it no longer holds the shock in place to absorb a bump i was recently informed by a bodyshop person that there was a recall that i was not notified of would you let me know if this is true tr
+CANDIDATE: while driving our 2007 ford escape it began making a thumping noise in the rear passenger side whenever we hit a bump i looked under the rear passenger wheel well and noticed the massive amounts of rust and corrosion around the shock absorber our mechanic said that where the shock absorber is attached to the frame rust has corroded both sides of the attachment he deemed it unsafe to drive tr
+
+--- Pair 57 of 96 ---
+QUERY:     the rear right wheel well area where the shock absorber attaches to the frame of the vehicle busted out it no longer holds the shock in place to absorb a bump i was recently informed by a bodyshop person that there was a recall that i was not notified of would you let me know if this is true tr
+CANDIDATE: the contact owns a 2007 ford escape the contact stated that while driving at various speeds a clunking noise was present coming from the rear passengerâ s side of the vehicle the vehicle was taken to the local mechanic who discovered that the rear passengerâ s side wheel well was severely rusted causing the rear passengerâ s side shock absorber to puncture the wheel well of the vehicle the vehicle was not yet repaired the manufacturer was notified of the failure but no assistance was offered the local dealer was not notified the failure mileage was 109 000
+
+--- Pair 58 of 96 ---
+QUERY:     the rear right wheel well area where the shock absorber attaches to the frame of the vehicle busted out it no longer holds the shock in place to absorb a bump i was recently informed by a bodyshop person that there was a recall that i was not notified of would you let me know if this is true tr
+CANDIDATE: the frame of my 2007 toyota fj cruiser is rusting uncontrollably it was descaled and sprayed with protecting fluid the descaling revealed significant frame rust my passenger rear shock mount has rusted completely and the shock has become free from the frame i have yet to get an accurate estimate of the damage but will soon
+
+--- Pair 59 of 96 ---
+QUERY:     the rear right wheel well area where the shock absorber attaches to the frame of the vehicle busted out it no longer holds the shock in place to absorb a bump i was recently informed by a bodyshop person that there was a recall that i was not notified of would you let me know if this is true tr
+CANDIDATE: on 2 12 2026 i was driving in gordon county ga i was going about 25 mph when i hit a pothole on the right hand side of the road it resulted in a split wheel rim on the right front side of my vehicle it also damaged the wheel rim on the right hand back side as well as breaking the shock absorber on the right back side
+
+--- Pair 60 of 96 ---
+QUERY:     the rear right wheel well area where the shock absorber attaches to the frame of the vehicle busted out it no longer holds the shock in place to absorb a bump i was recently informed by a bodyshop person that there was a recall that i was not notified of would you let me know if this is true tr
+CANDIDATE: issue 1 transmission while going up steep incline and gears go from gear 10th to 9th gear there is a hard thump dealership says they will not do anything if it passes their clutch pack test issue 2 rear driver shock absorber was replaced at 38 000 miles due to leakage 4k miles 1month later the new shocks paint is wore off and has the same markings the old one has this will cause premature failure and premature rusting the sock absorber on the other side has no markings and paint is fine 42k miles old this may be due to a defective bolt bolt w720200 s440 nut i had to have replaced as it was mis
+
+--- Pair 61 of 96 ---
+QUERY:     the rear right wheel well area where the shock absorber attaches to the frame of the vehicle busted out it no longer holds the shock in place to absorb a bump i was recently informed by a bodyshop person that there was a recall that i was not notified of would you let me know if this is true tr
+CANDIDATE: the frame of the vehicle is rusted to the point my fist can fit through a hole in the frame
+
+--- Pair 62 of 96 ---
+QUERY:     the rear right wheel well area where the shock absorber attaches to the frame of the vehicle busted out it no longer holds the shock in place to absorb a bump i was recently informed by a bodyshop person that there was a recall that i was not notified of would you let me know if this is true tr
+CANDIDATE: i recently purchased this car from a private party there is a power steering assist fault displaying on the screen and i have absolutely no power steering the previous owner informed me of the issue before i purchased the vehicle and after reading that there was a recall for this issue but not for my model year i would like to know why any information is appreciated
+
+--- Pair 63 of 96 ---
+QUERY:     the rear right wheel well area where the shock absorber attaches to the frame of the vehicle busted out it no longer holds the shock in place to absorb a bump i was recently informed by a bodyshop person that there was a recall that i was not notified of would you let me know if this is true tr
+CANDIDATE: my van has the 360 camera 1 one each side and 1 on the rear my van would intermittently experience blue image on the sides and rear when vehicle is placed in reverse there was a recall on the rear camera only recall 23v598 that was recently performed on my van it looks like the rear camera is fixed but i am now intermitently getting a gray image on the left and right camera when the vehicle is placed in reverse ford needs to replace all 3 of the cameras to really fix this issue
+
+--- Pair 64 of 96 ---
+QUERY:     the rear right wheel well area where the shock absorber attaches to the frame of the vehicle busted out it no longer holds the shock in place to absorb a bump i was recently informed by a bodyshop person that there was a recall that i was not notified of would you let me know if this is true tr
+CANDIDATE: the rear marker light that is on the tailgate of my lariat has water in it and no longer works this reduces the visability of the vehicle there is a recal to repair this exact problem issued for my yr vehicle but not my specific vin
+
+--- Pair 65 of 96 ---
+QUERY:     the contact owns a 2019 jeep wrangler the contact stated that the sun visor on the passengerâ s and driverâ s side failed to remain in the upright position the contact stated that the visor fell and obstructed his vision the vehicle was taken to the dealer and was awaiting diagnostic test the vehicle was not diagnosed nor repaired the manufacturer was notified of the failure and informed the contact that there were no recalls under the vin the failure mileage was approximately 40 000
+CANDIDATE: the contact owns a 2011 toyota highlander the contact stated that the sun visors on the driverâ s and passengerâ s sides were hanging down and would not stay in the upright position the contact stated that the sun visors obstructed her vision while driving at various speeds the contact called the dealer and was informed that there was a recall on the vehicle for the sun visors however the recall had expired the manufacturer was notified of the failure the vehicle was not repaired the failure mileage was approximately 108 000
+
+--- Pair 66 of 96 ---
+QUERY:     the contact owns a 2019 jeep wrangler the contact stated that the sun visor on the passengerâ s and driverâ s side failed to remain in the upright position the contact stated that the visor fell and obstructed his vision the vehicle was taken to the dealer and was awaiting diagnostic test the vehicle was not diagnosed nor repaired the manufacturer was notified of the failure and informed the contact that there were no recalls under the vin the failure mileage was approximately 40 000
+CANDIDATE: the contact owns a 2019 ram 1500 the contact stated that the tailgate opened unintendedly while driving there was no warning light illuminated the contact stated that the failure occurred intermittently the dealer was notified of the failure and an appointment was scheduled for a diagnostic test the vehicle was not diagnosed nor repaired the manufacturer was notified of the failure and informed the contact that the vehicle could not be repaired under nhtsa campaign number 22v904000 structure since the vin was not included the failure mileage was approximately 6 500
+
+--- Pair 67 of 96 ---
+QUERY:     the contact owns a 2019 jeep wrangler the contact stated that the sun visor on the passengerâ s and driverâ s side failed to remain in the upright position the contact stated that the visor fell and obstructed his vision the vehicle was taken to the dealer and was awaiting diagnostic test the vehicle was not diagnosed nor repaired the manufacturer was notified of the failure and informed the contact that there were no recalls under the vin the failure mileage was approximately 40 000
+CANDIDATE: the contact owns a 2012 mercedes benz cls550 the contact stated that while driving at an undisclosed speed upon adjusting the sun visor the sun visor detached compromising driving visibility the vehicle was taken to the dealer and the contact was informed that the sun visor needed to be replaced the vehicle was repaired but the failure reoccurred the manufacturer was notified of the failure but referred the contact to the nhtsa hotline for assistance the failure mileage was 25 000
+
+--- Pair 68 of 96 ---
+QUERY:     the contact owns a 2019 jeep wrangler the contact stated that the sun visor on the passengerâ s and driverâ s side failed to remain in the upright position the contact stated that the visor fell and obstructed his vision the vehicle was taken to the dealer and was awaiting diagnostic test the vehicle was not diagnosed nor repaired the manufacturer was notified of the failure and informed the contact that there were no recalls under the vin the failure mileage was approximately 40 000
+CANDIDATE: the contact owns a 2020 jeep gladiator the contact stated while driving at 45 mph the sun visor had detached both the driver and passenger sides the vehicle was taken to the dealer where it was diagnosed that the sun visor needed to be replaced the vehicle was repaired but failure persisted the manufacturer was not notified of the failure the approximate failure mileage was 67 000
+
+--- Pair 69 of 96 ---
+QUERY:     the contact owns a 2019 jeep wrangler the contact stated that the sun visor on the passengerâ s and driverâ s side failed to remain in the upright position the contact stated that the visor fell and obstructed his vision the vehicle was taken to the dealer and was awaiting diagnostic test the vehicle was not diagnosed nor repaired the manufacturer was notified of the failure and informed the contact that there were no recalls under the vin the failure mileage was approximately 40 000
+CANDIDATE: the contact owns a 2019 jeep wrangler the contact stated that the rearview camera would inadvertently turn blue or black while reversing there were no warning lights illuminated the vehicle was not diagnosed by an independent mechanic or dealer the dealer was notified of the failure and advised the contact that the failure was a manufacturerâ s defect the manufacturer was notified of the failure but did not provide any assistance the manufacturer also advised the contact to file a complaint with nhtsa the vehicle was not diagnosed nor repaired the approximate failure mileage was 30 000
+
+--- Pair 70 of 96 ---
+QUERY:     the contact owns a 2019 jeep wrangler the contact stated that the sun visor on the passengerâ s and driverâ s side failed to remain in the upright position the contact stated that the visor fell and obstructed his vision the vehicle was taken to the dealer and was awaiting diagnostic test the vehicle was not diagnosed nor repaired the manufacturer was notified of the failure and informed the contact that there were no recalls under the vin the failure mileage was approximately 40 000
+CANDIDATE: the contact owns a 2019 mitsubishi outlander the contact stated that the message service air bags was displayed the vehicle was taken to the dealer where the contact was advised to pay a fee for a diagnostic test the contact declined and the vehicle was not diagnosed or repaired the manufacturer was not notified of the failure the failure mileage was approximately 60 000
+
+--- Pair 71 of 96 ---
+QUERY:     the contact owns a 2019 jeep wrangler the contact stated that the sun visor on the passengerâ s and driverâ s side failed to remain in the upright position the contact stated that the visor fell and obstructed his vision the vehicle was taken to the dealer and was awaiting diagnostic test the vehicle was not diagnosed nor repaired the manufacturer was notified of the failure and informed the contact that there were no recalls under the vin the failure mileage was approximately 40 000
+CANDIDATE: the contact owns a 2024 jeep wrangler the contact stated while stopped at a toll booth the vehicle independently accelerated with the brake pedal depressed there were no warning lights illuminated the vehicle was not taken to the dealer and was not repaired the manufacturer was not notified of the failure the failure mileage was approximately 317
+
+--- Pair 72 of 96 ---
+QUERY:     the contact owns a 2019 jeep wrangler the contact stated that the sun visor on the passengerâ s and driverâ s side failed to remain in the upright position the contact stated that the visor fell and obstructed his vision the vehicle was taken to the dealer and was awaiting diagnostic test the vehicle was not diagnosed nor repaired the manufacturer was notified of the failure and informed the contact that there were no recalls under the vin the failure mileage was approximately 40 000
+CANDIDATE: the contact s fiancã owns a 2018 ford edge the contact stated that the power liftgate failed to open manually or automatically the vehicle was not taken to be diagnosed or repaired the manufacturer was notified of the failure and the contact was informed that there were no recalls related to the vin for the failure the contact was then referred to the nhtsa hotline to file a complaint the vehicle was not repaired the failure mileage was approximately 110 000
+
+--- Pair 73 of 96 ---
+QUERY:     the center cluster instrument panel went completely black this affects seeing any warning lights tire pressure speedometer mileage fuel amount etc the problem has been confirmed by auto shops no way to fix except replacing the entire thing and my vin has not been included in any recalls
+CANDIDATE: my instrument control panel went completely black without any prior glitches i could not see my speed cruise control lights engine temp gas gauge nothing on my panel displayed
+
+--- Pair 74 of 96 ---
+QUERY:     the center cluster instrument panel went completely black this affects seeing any warning lights tire pressure speedometer mileage fuel amount etc the problem has been confirmed by auto shops no way to fix except replacing the entire thing and my vin has not been included in any recalls
+CANDIDATE: the instrument cluster screen panel went black without any warning no information just a solid black screen i could not determine vehicle speed fuel level or see warnings alerts for tire pressure oil or transmission function vehicle is still in possession of dealership and not repaired
+
+--- Pair 75 of 96 ---
+QUERY:     the center cluster instrument panel went completely black this affects seeing any warning lights tire pressure speedometer mileage fuel amount etc the problem has been confirmed by auto shops no way to fix except replacing the entire thing and my vin has not been included in any recalls
+CANDIDATE: purchased 2023 gmc yukon on august 21 2025 and after starting the vehicle on october 2 2025 the whole instrument panel cluster malfunctioned failed to turn on currently does not work and is available for inspection upon request the instrument panel cluster is all black it shows glitching flashing white lines on the right side of it therefore being unable to read the speedometer fuel gauges tire pressure oil life engine temperature etc prior to the instrument panel cluster malfunction there were no warning indicators being unable to view the instrument cluster makes the vehicle hazardous risky 
+
+--- Pair 76 of 96 ---
+QUERY:     the center cluster instrument panel went completely black this affects seeing any warning lights tire pressure speedometer mileage fuel amount etc the problem has been confirmed by auto shops no way to fix except replacing the entire thing and my vin has not been included in any recalls
+CANDIDATE: while driving the entire digital instrument panel cluster suddenly short circuited and went completely black dropping all access to the speedometer and critical safety indicators my vehicle has the 7 inch display my independent repair shop diagnosed it as an internal short circuit and ordered a replacement mopar factory part which is currently on a 2 month factory backorder leaving the car grounded
+
+--- Pair 77 of 96 ---
+QUERY:     the center cluster instrument panel went completely black this affects seeing any warning lights tire pressure speedometer mileage fuel amount etc the problem has been confirmed by auto shops no way to fix except replacing the entire thing and my vin has not been included in any recalls
+CANDIDATE: 1 what component or system failed or malfunctioned and is it available for inspection upon request the electronic all digital dashboard went completely black for about 25 seconds while i was driving down the interstate in traffic at night 2 how was your safety or the safety of others put at risk when the instrument panel went blank i was not able to see any information that is normally displayed such as speed amount of fuel etc nothing this glitch took my attention away from the interstate and traffic it frightened me terribly i could have easily had an accident as i tried to figue out the iss
+
+--- Pair 78 of 96 ---
+QUERY:     the center cluster instrument panel went completely black this affects seeing any warning lights tire pressure speedometer mileage fuel amount etc the problem has been confirmed by auto shops no way to fix except replacing the entire thing and my vin has not been included in any recalls
+CANDIDATE: 1 failed black instrument cluster panel unable to see mileage fuel level engine temperature tire pressure etc i can hear multiple warning lights going off but i m unable to see any the vehicle has been brought in for servicing at my nearest jeep dealership the vehicle is currently being inspected at my nearest jeep dealership there were no warning messages or lamps prior to failure the issue first appeared on 1 25 2025 the panel has not turned on since
+
+--- Pair 79 of 96 ---
+QUERY:     the center cluster instrument panel went completely black this affects seeing any warning lights tire pressure speedometer mileage fuel amount etc the problem has been confirmed by auto shops no way to fix except replacing the entire thing and my vin has not been included in any recalls
+CANDIDATE: hard breaking at slow speeds risk of accident to pedestrian and to vehicle and to structure this problem has not been reproduced or confirmed by dealer this problem has not been inspected by manufacturer or police or insurance no warning lights prior to problem
+
+--- Pair 80 of 96 ---
+QUERY:     the center cluster instrument panel went completely black this affects seeing any warning lights tire pressure speedometer mileage fuel amount etc the problem has been confirmed by auto shops no way to fix except replacing the entire thing and my vin has not been included in any recalls
+CANDIDATE: headlight is defective and is filled with condensation which has caused the entire light to fail the problem has been confirmed by a independent service center the light has not been inspected by a manufacturer however the manufacturer was contacted and denied that a recall exists however other purchasers have reported the same issue there have been no apparent issues prior to this problem
+
+--- Pair 81 of 96 ---
+QUERY:     suspension problem passenger side right front strut defect got replace 1month after purchasing the car 5month later driver side rear strut blew leaking and got replace by dealer seat problem from day 1 driver seat making popping noise from seat mid back area every time move even slightly dealer say itâ s normal the most concern problem still not fix steering problem first it make a weird noise when turning steering wheel at low speed then slowly started to have sticky steering while stopped went to dealer multiple time for steering issue and it was never fix and still not fix i was told itâ s 
+CANDIDATE: i had the power steering or from their repair journal 68525334 ab gear rack 19075120 replaced at 7062 miles from new as it was making knocking noise from the front of the driver side now at 29 650 miles the exact same noise and sound is coming from the same side unfortunately for me it just got out of basic warranty now in may from their journal at customer states there is a clicking noise coming from the fr ont driver side wheel whenever he makes a turn or turns the wheel back and forth when sitting still tirewheels concern steering rack has a internal popping noise when turning wheel steerin
+
+--- Pair 82 of 96 ---
+QUERY:     suspension problem passenger side right front strut defect got replace 1month after purchasing the car 5month later driver side rear strut blew leaking and got replace by dealer seat problem from day 1 driver seat making popping noise from seat mid back area every time move even slightly dealer say itâ s normal the most concern problem still not fix steering problem first it make a weird noise when turning steering wheel at low speed then slowly started to have sticky steering while stopped went to dealer multiple time for steering issue and it was never fix and still not fix i was told itâ s 
+CANDIDATE: the steering wheel is hard to turn and it makes a weird noise when turning it and i have gotten things sent to me about the airbags being recalled
+
+--- Pair 83 of 96 ---
+QUERY:     suspension problem passenger side right front strut defect got replace 1month after purchasing the car 5month later driver side rear strut blew leaking and got replace by dealer seat problem from day 1 driver seat making popping noise from seat mid back area every time move even slightly dealer say itâ s normal the most concern problem still not fix steering problem first it make a weird noise when turning steering wheel at low speed then slowly started to have sticky steering while stopped went to dealer multiple time for steering issue and it was never fix and still not fix i was told itâ s 
+CANDIDATE: it is making a noise when turning steering wheel to one side and it has play and clinking noise in steering wheel is this included in sc155 recall
+
+--- Pair 84 of 96 ---
+QUERY:     suspension problem passenger side right front strut defect got replace 1month after purchasing the car 5month later driver side rear strut blew leaking and got replace by dealer seat problem from day 1 driver seat making popping noise from seat mid back area every time move even slightly dealer say itâ s normal the most concern problem still not fix steering problem first it make a weird noise when turning steering wheel at low speed then slowly started to have sticky steering while stopped went to dealer multiple time for steering issue and it was never fix and still not fix i was told itâ s 
+CANDIDATE: mostly at higher speeds 55 60 noticed the steering wheel no longer being smooth and now sticky not being able to smoothly move within the lane jerks the car im assuming it looks like iâ m drunk from behind at lower speeds itâ s much better but still not as smooth as it was as before this started
+
+--- Pair 85 of 96 ---
+QUERY:     suspension problem passenger side right front strut defect got replace 1month after purchasing the car 5month later driver side rear strut blew leaking and got replace by dealer seat problem from day 1 driver seat making popping noise from seat mid back area every time move even slightly dealer say itâ s normal the most concern problem still not fix steering problem first it make a weird noise when turning steering wheel at low speed then slowly started to have sticky steering while stopped went to dealer multiple time for steering issue and it was never fix and still not fix i was told itâ s 
+CANDIDATE: my car started making a popping notice every time i turned my wheel while driving i was told it was the rack n pinion and also suspension on my ford
+
+--- Pair 86 of 96 ---
+QUERY:     suspension problem passenger side right front strut defect got replace 1month after purchasing the car 5month later driver side rear strut blew leaking and got replace by dealer seat problem from day 1 driver seat making popping noise from seat mid back area every time move even slightly dealer say itâ s normal the most concern problem still not fix steering problem first it make a weird noise when turning steering wheel at low speed then slowly started to have sticky steering while stopped went to dealer multiple time for steering issue and it was never fix and still not fix i was told itâ s 
+CANDIDATE: purchase with 20 miles listed from dealer 2023 envision approximately 1 month after purchase a flapping noise noted to the passenger side between front and rear door only occurs over 65 mph on highway took to dealer for inspectionâ said it was my car tagâ no it is still occurring need help in finding this problem
+
+--- Pair 87 of 96 ---
+QUERY:     suspension problem passenger side right front strut defect got replace 1month after purchasing the car 5month later driver side rear strut blew leaking and got replace by dealer seat problem from day 1 driver seat making popping noise from seat mid back area every time move even slightly dealer say itâ s normal the most concern problem still not fix steering problem first it make a weird noise when turning steering wheel at low speed then slowly started to have sticky steering while stopped went to dealer multiple time for steering issue and it was never fix and still not fix i was told itâ s 
+CANDIDATE: my window is constantly leaking water i am not the original owner i went to get the window repaired and the shops say itâ s a recall i never knew it was one i now have a problem with wiring and i believe that the leaks have lead to this
+
+--- Pair 88 of 96 ---
+QUERY:     suspension problem passenger side right front strut defect got replace 1month after purchasing the car 5month later driver side rear strut blew leaking and got replace by dealer seat problem from day 1 driver seat making popping noise from seat mid back area every time move even slightly dealer say itâ s normal the most concern problem still not fix steering problem first it make a weird noise when turning steering wheel at low speed then slowly started to have sticky steering while stopped went to dealer multiple time for steering issue and it was never fix and still not fix i was told itâ s 
+CANDIDATE: three out of four 215 45 r17 douglas tires bought at walmart in piqua oho ended up with bubbles on the sidewall a week after the year from the day they were bought one right after the other when i went to have them replaced at a discounted price i could not because i had to put a spare tire on it is considerably smaller causing the tread on one tire to be slightly uneven from the others so this voided the warranty now tell me how passenger side and driver side front tires both end up with sidewall bubbles and one blows out within a week apart nothing changed in my driving routine bought two ne
+
+--- Pair 89 of 96 ---
+QUERY:     i was driving back home after a long day of work but i stopped at the gas station first after putting gas i started to pull out of the gas station when the truck suddenly turned off i turned it on again and a couple miles ahead it started to loss speed i was going 65 suddenly went down to 40 20 started to stall had to exit the fwy before it stopped auto shop say it s the engine cost to repair 8 000 00
+CANDIDATE: vehicle shut off when going over the drain pipe i rolled it into a gas station turned it on and off switched gears and it started to roll back on drive i tried to move the gears and turned off the the vehicle after ward no gear worked
+
+--- Pair 90 of 96 ---
+QUERY:     i was driving back home after a long day of work but i stopped at the gas station first after putting gas i started to pull out of the gas station when the truck suddenly turned off i turned it on again and a couple miles ahead it started to loss speed i was going 65 suddenly went down to 40 20 started to stall had to exit the fwy before it stopped auto shop say it s the engine cost to repair 8 000 00
+CANDIDATE: was going to pick a friend up from the airport stopped at the gas station because the van suddenly started handling funny and noticed 4 wheel studs were sheared off had to tow the vehicle to the shop
+
+--- Pair 91 of 96 ---
+QUERY:     i was driving back home after a long day of work but i stopped at the gas station first after putting gas i started to pull out of the gas station when the truck suddenly turned off i turned it on again and a couple miles ahead it started to loss speed i was going 65 suddenly went down to 40 20 started to stall had to exit the fwy before it stopped auto shop say it s the engine cost to repair 8 000 00
+CANDIDATE: vehicle started making noises from the gas cap like vacuum noises after refueling car seem like it was having problems starting after letting it sit for a couple minutes at the gas station the car cranked but started putting like it wanted to turn off got to a red light and car suddenly turned off message shown on dash auto startstop disabled manual start required car still wouldnâ t crank got a scanner hooked up to the car and it said evap purge solenoid valve there were recalls on this type of problem but not the same engine size this could have caused a fatal accident had traffic been movin
+
+--- Pair 92 of 96 ---
+QUERY:     i was driving back home after a long day of work but i stopped at the gas station first after putting gas i started to pull out of the gas station when the truck suddenly turned off i turned it on again and a couple miles ahead it started to loss speed i was going 65 suddenly went down to 40 20 started to stall had to exit the fwy before it stopped auto shop say it s the engine cost to repair 8 000 00
+CANDIDATE: air bag light went on and will not go off after a gas station fill up the light went on when we started to move
+
+--- Pair 93 of 96 ---
+QUERY:     i was driving back home after a long day of work but i stopped at the gas station first after putting gas i started to pull out of the gas station when the truck suddenly turned off i turned it on again and a couple miles ahead it started to loss speed i was going 65 suddenly went down to 40 20 started to stall had to exit the fwy before it stopped auto shop say it s the engine cost to repair 8 000 00
+CANDIDATE: my daughter was driving and she said the check engine light started blinking and the car slowed down immediately she had to press the gas to get it into a gas station
+
+--- Pair 94 of 96 ---
+QUERY:     i was driving back home after a long day of work but i stopped at the gas station first after putting gas i started to pull out of the gas station when the truck suddenly turned off i turned it on again and a couple miles ahead it started to loss speed i was going 65 suddenly went down to 40 20 started to stall had to exit the fwy before it stopped auto shop say it s the engine cost to repair 8 000 00
+CANDIDATE: i was driving and my power steering went out i got it home turned it on and the power steering came back but the wheel keeps twitching tried to start it again and the power steering was out again
+
+--- Pair 95 of 96 ---
+QUERY:     i was driving back home after a long day of work but i stopped at the gas station first after putting gas i started to pull out of the gas station when the truck suddenly turned off i turned it on again and a couple miles ahead it started to loss speed i was going 65 suddenly went down to 40 20 started to stall had to exit the fwy before it stopped auto shop say it s the engine cost to repair 8 000 00
+CANDIDATE: was driving at 35 40 mph when suddenly where locked and the car stopped causing skid marks car had to be dragged out of the road by tow truck car will not move in neutral reverse or drive but engine is on
+
+--- Pair 96 of 96 ---
+QUERY:     i was driving back home after a long day of work but i stopped at the gas station first after putting gas i started to pull out of the gas station when the truck suddenly turned off i turned it on again and a couple miles ahead it started to loss speed i was going 65 suddenly went down to 40 20 started to stall had to exit the fwy before it stopped auto shop say it s the engine cost to repair 8 000 00
+CANDIDATE: driving down the interstate hit a bump and the truck started to violently wobble speed was about 75 and had to slow down to 50 before it went away had to pull off to the shoulder while slowing down felt like the tire was coming off there was a dampener replaced at the dealership before i purchased it told it was a recall but the problem is not fixed tr
+Done: 96 of 96
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c6780571">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<hr/>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=56ca41d0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9960,7 +10419,7 @@ Annotation template: d:\UNIDEB\S3\Text and web mining\text-web-mining-project\da
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">COMPLETED_PATH</span> <span class="o">=</span> <span class="p">(</span>
@@ -10102,9 +10561,1075 @@ Annotation template: d:\UNIDEB\S3\Text and web mining\text-web-mining-project\da
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Method</th>
+<th>Strict P@5</th>
+<th>Pooled NDCG@5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>Binary BoW</td>
+<td>0.4167</td>
+<td>0.5036</td>
+</tr>
+<tr>
+<th>1</th>
+<td>TF-IDF</td>
+<td>0.5667</td>
+<td>0.7146</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06a6b84e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Cell-15-%E2%80%94-Build-and-save-the-full-corpus-TF-IDF-index">Cell 15 — Build and save the full-corpus TF-IDF index<a class="anchor-link" href="#Cell-15-%E2%80%94-Build-and-save-the-full-corpus-TF-IDF-index">¶</a></h3>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ad1f8aef">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Use the TF-IDF configuration defined earlier.</span>
+<span class="c1"># This is a fresh deployment model.</span>
+
+<span class="n">full_vectorizer</span> <span class="o">=</span> <span class="n">TfidfVectorizer</span><span class="p">(</span>
+    <span class="o">**</span><span class="n">VECTORIZER_OPTIONS</span><span class="p">,</span>
+    <span class="n">sublinear_tf</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">norm</span><span class="o">=</span><span class="s2">"l2"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">X_full</span> <span class="o">=</span> <span class="n">full_vectorizer</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span>
+<span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+
+<span class="c1"># Keep a row mapping so every retrieved</span>
+<span class="c1"># position corresponds to the correct complaint.</span>
+<span class="n">full_row_mapping</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span>
+    <span class="p">[</span>
+        <span class="s2">"complaint_id"</span><span class="p">,</span>
+        <span class="s2">"make"</span><span class="p">,</span>
+        <span class="s2">"model"</span><span class="p">,</span>
+        <span class="s2">"model_year"</span><span class="p">,</span>
+        <span class="s2">"received_date"</span><span class="p">,</span>
+        <span class="s2">"component_labels"</span><span class="p">,</span>
+    <span class="p">]</span>
+<span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">FULL_VECTORIZER_PATH</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">MODEL_DIR</span> <span class="o">/</span> <span class="s2">"retrieval_full_tfidf.joblib"</span>
+<span class="p">)</span>
+
+<span class="n">FULL_MATRIX_PATH</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">MODEL_DIR</span> <span class="o">/</span> <span class="s2">"retrieval_full_matrix.npz"</span>
+<span class="p">)</span>
+
+<span class="n">FULL_MAPPING_PATH</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">MODEL_DIR</span> <span class="o">/</span> <span class="s2">"retrieval_full_row_mapping.parquet"</span>
+<span class="p">)</span>
+
+<span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span>
+    <span class="n">full_vectorizer</span><span class="p">,</span>
+    <span class="n">FULL_VECTORIZER_PATH</span>
+<span class="p">)</span>
+
+<span class="n">sparse</span><span class="o">.</span><span class="n">save_npz</span><span class="p">(</span>
+    <span class="n">FULL_MATRIX_PATH</span><span class="p">,</span>
+    <span class="n">X_full</span>
+<span class="p">)</span>
+
+<span class="n">full_row_mapping</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span>
+    <span class="n">FULL_MAPPING_PATH</span><span class="p">,</span>
+    <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+<span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">X_full</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">70_000</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">full_row_mapping</span><span class="p">)</span> <span class="o">==</span> <span class="mi">70_000</span>
+<span class="k">assert</span> <span class="n">full_row_mapping</span><span class="p">[</span><span class="s2">"complaint_id"</span><span class="p">]</span><span class="o">.</span><span class="n">is_unique</span>
+
+<span class="n">full_summary</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"Metric"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"Indexed complaints"</span><span class="p">,</span>
+        <span class="s2">"TF-IDF features"</span><span class="p">,</span>
+        <span class="s2">"Nonzero values"</span><span class="p">,</span>
+        <span class="s2">"Zero-feature documents"</span><span class="p">,</span>
+        <span class="s2">"Index file size (MB)"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="s2">"Value"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="n">X_full</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="n">X_full</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="n">X_full</span><span class="o">.</span><span class="n">nnz</span><span class="p">,</span>
+        <span class="nb">int</span><span class="p">((</span><span class="n">X_full</span><span class="o">.</span><span class="n">getnnz</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+        <span class="nb">round</span><span class="p">(</span>
+            <span class="n">FULL_MATRIX_PATH</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span>
+            <span class="o">/</span> <span class="mi">1024</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span>
+            <span class="mi">2</span>
+        <span class="p">),</span>
+    <span class="p">]</span>
+<span class="p">})</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">full_summary</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Full retrieval index saved successfully."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>Indexed complaints</td>
+<td>70000.00</td>
+</tr>
+<tr>
+<th>1</th>
+<td>TF-IDF features</td>
+<td>50000.00</td>
+</tr>
+<tr>
+<th>2</th>
+<td>Nonzero values</td>
+<td>9747621.00</td>
+</tr>
+<tr>
+<th>3</th>
+<td>Zero-feature documents</td>
+<td>0.00</td>
+</tr>
+<tr>
+<th>4</th>
+<td>Index file size (MB)</td>
+<td>50.83</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Human relevance evaluation is pending.
-Complete the annotation template first.
+<pre>Full retrieval index saved successfully.
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b4e4eed3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Add-practical-search-filters">Add practical search filters<a class="anchor-link" href="#Add-practical-search-filters">¶</a></h2><h3 id="Cell-16-%E2%80%94-Build-the-filtered-search-function">Cell 16 — Build the filtered search function<a class="anchor-link" href="#Cell-16-%E2%80%94-Build-the-filtered-search-function">¶</a></h3>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cd0ba8ed">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">normalize_search_query</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+
+    <span class="n">text</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFKC"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">unescape</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+
+    <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"&lt;[^&gt;]+&gt;"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\[[A-Z_]+\]"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+
+    <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"’"</span><span class="p">,</span> <span class="s2">"'"</span><span class="p">)</span>
+
+    <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\bcan't\b"</span><span class="p">,</span> <span class="s2">"can not"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\bwon't\b"</span><span class="p">,</span> <span class="s2">"will not"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+
+    <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span>
+        <span class="sa">r</span><span class="s2">"\b([a-z]+)n't\b"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"\1 not"</span><span class="p">,</span>
+        <span class="n">text</span>
+    <span class="p">)</span>
+
+    <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[^\w\s]"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">text</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">search_complaints</span><span class="p">(</span>
+    <span class="n">query_text</span><span class="p">,</span>
+    <span class="n">top_k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">make</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">year_min</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">year_max</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">):</span>
+
+    <span class="n">cleaned_query</span> <span class="o">=</span> <span class="n">normalize_search_query</span><span class="p">(</span>
+        <span class="n">query_text</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">cleaned_query</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+
+    <span class="n">query_vector</span> <span class="o">=</span> <span class="n">full_vectorizer</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">cleaned_query</span><span class="p">]</span>
+    <span class="p">)</span>
+
+    <span class="n">mask</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+        <span class="kc">True</span><span class="p">,</span>
+        <span class="n">index</span><span class="o">=</span><span class="n">full_row_mapping</span><span class="o">.</span><span class="n">index</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">make</span><span class="p">:</span>
+        <span class="n">mask</span> <span class="o">&amp;=</span> <span class="p">(</span>
+            <span class="n">full_row_mapping</span><span class="p">[</span><span class="s2">"make"</span><span class="p">]</span>
+            <span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+            <span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">make</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">model</span><span class="p">:</span>
+        <span class="n">mask</span> <span class="o">&amp;=</span> <span class="p">(</span>
+            <span class="n">full_row_mapping</span><span class="p">[</span><span class="s2">"model"</span><span class="p">]</span>
+            <span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+            <span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+        <span class="p">)</span>
+
+    <span class="n">years</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span>
+        <span class="n">full_row_mapping</span><span class="p">[</span><span class="s2">"model_year"</span><span class="p">],</span>
+        <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">year_min</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">mask</span> <span class="o">&amp;=</span> <span class="n">years</span> <span class="o">&gt;=</span> <span class="n">year_min</span>
+
+    <span class="k">if</span> <span class="n">year_max</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">mask</span> <span class="o">&amp;=</span> <span class="n">years</span> <span class="o">&lt;=</span> <span class="n">year_max</span>
+
+    <span class="n">allowed_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span>
+        <span class="n">mask</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="p">)</span>
+
+    <span class="n">positions</span><span class="p">,</span> <span class="n">scores</span> <span class="o">=</span> <span class="n">search_sparse_index</span><span class="p">(</span>
+        <span class="n">query_vector</span><span class="p">,</span>
+        <span class="n">X_full</span><span class="p">,</span>
+        <span class="n">k</span><span class="o">=</span><span class="n">top_k</span><span class="p">,</span>
+        <span class="n">allowed_indices</span><span class="o">=</span><span class="n">allowed_indices</span>
+    <span class="p">)</span>
+
+    <span class="n">results</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">full_row_mapping</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">positions</span><span class="p">]</span>
+        <span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="n">results</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span>
+        <span class="mi">0</span><span class="p">,</span>
+        <span class="s2">"similarity"</span><span class="p">,</span>
+        <span class="n">scores</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">results</span>
+
+
+<span class="c1"># Test using a synthetic query</span>
+<span class="n">example_query</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"The engine stalls while accelerating "</span>
+    <span class="s2">"and the check engine light stays on."</span>
+<span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span>
+    <span class="n">search_complaints</span><span class="p">(</span>
+        <span class="n">example_query</span><span class="p">,</span>
+        <span class="n">top_k</span><span class="o">=</span><span class="mi">5</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>C:\Users\elmay\AppData\Local\Temp\ipykernel_11740\407964511.py:114: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  ).round(4)
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>similarity</th>
+<th>complaint_id</th>
+<th>make</th>
+<th>model</th>
+<th>model_year</th>
+<th>received_date</th>
+<th>component_labels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>0.3516</td>
+<td>11377986</td>
+<td>HYUNDAI</td>
+<td>SANTA FE</td>
+<td>2012.0</td>
+<td>2020-12-05</td>
+<td>ENGINE</td>
+</tr>
+<tr>
+<th>1</th>
+<td>0.3317</td>
+<td>11443646</td>
+<td>BUICK</td>
+<td>ENCORE</td>
+<td>2015.0</td>
+<td>2021-12-13</td>
+<td>AIR BAGS | ENGINE</td>
+</tr>
+<tr>
+<th>2</th>
+<td>0.3080</td>
+<td>11350958</td>
+<td>HONDA</td>
+<td>CIVIC</td>
+<td>2012.0</td>
+<td>2020-08-24</td>
+<td>AIR BAGS</td>
+</tr>
+<tr>
+<th>3</th>
+<td>0.2619</td>
+<td>11374021</td>
+<td>CHEVROLET</td>
+<td>EQUINOX</td>
+<td>2015.0</td>
+<td>2020-11-10</td>
+<td>ELECTRICAL SYSTEM</td>
+</tr>
+<tr>
+<th>4</th>
+<td>0.2619</td>
+<td>11309597</td>
+<td>CHRYSLER</td>
+<td>TOWN AND COUNTRY</td>
+<td>2014.0</td>
+<td>2020-02-17</td>
+<td>UNKNOWN OR OTHER</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22eea462">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Cell-17-%E2%80%94-Test-realistic-search-scenarios">Cell 17 — Test realistic search scenarios<a class="anchor-link" href="#Cell-17-%E2%80%94-Test-realistic-search-scenarios">¶</a></h3>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=18ce3012">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">synthetic_queries</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span>
+        <span class="s2">"Steering"</span><span class="p">,</span>
+        <span class="s2">"The steering wheel becomes very hard "</span>
+        <span class="s2">"to turn and the power assist stops working."</span>
+    <span class="p">),</span>
+    <span class="p">(</span>
+        <span class="s2">"Brakes"</span><span class="p">,</span>
+        <span class="s2">"The brake pedal feels soft and the vehicle "</span>
+        <span class="s2">"takes much longer than expected to stop."</span>
+    <span class="p">),</span>
+    <span class="p">(</span>
+        <span class="s2">"Engine"</span><span class="p">,</span>
+        <span class="s2">"The engine loses power while accelerating "</span>
+        <span class="s2">"and suddenly stalls on the road."</span>
+    <span class="p">),</span>
+    <span class="p">(</span>
+        <span class="s2">"Electrical"</span><span class="p">,</span>
+        <span class="s2">"The battery keeps draining and several "</span>
+        <span class="s2">"electrical warning lights appear."</span>
+    <span class="p">),</span>
+<span class="p">]</span>
+
+<span class="k">for</span> <span class="n">category</span><span class="p">,</span> <span class="n">query</span> <span class="ow">in</span> <span class="n">synthetic_queries</span><span class="p">:</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Synthetic query: </span><span class="si">{</span><span class="n">category</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">results</span> <span class="o">=</span> <span class="n">search_complaints</span><span class="p">(</span>
+        <span class="n">query</span><span class="p">,</span>
+        <span class="n">top_k</span><span class="o">=</span><span class="mi">5</span>
+    <span class="p">)</span>
+
+    <span class="n">display</span><span class="p">(</span>
+        <span class="n">results</span><span class="p">[</span>
+            <span class="p">[</span>
+                <span class="s2">"similarity"</span><span class="p">,</span>
+                <span class="s2">"complaint_id"</span><span class="p">,</span>
+                <span class="s2">"make"</span><span class="p">,</span>
+                <span class="s2">"model"</span><span class="p">,</span>
+                <span class="s2">"model_year"</span><span class="p">,</span>
+            <span class="p">]</span>
+        <span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>
+Synthetic query: Steering
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>similarity</th>
+<th>complaint_id</th>
+<th>make</th>
+<th>model</th>
+<th>model_year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>0.3382</td>
+<td>11399433</td>
+<td>RAM</td>
+<td>3500</td>
+<td>2020.0</td>
+</tr>
+<tr>
+<th>1</th>
+<td>0.2745</td>
+<td>11545307</td>
+<td>CHEVROLET</td>
+<td>COLORADO</td>
+<td>2016.0</td>
+</tr>
+<tr>
+<th>2</th>
+<td>0.2665</td>
+<td>11324512</td>
+<td>FORD</td>
+<td>TAURUS</td>
+<td>2013.0</td>
+</tr>
+<tr>
+<th>3</th>
+<td>0.2604</td>
+<td>11337396</td>
+<td>CADILLAC</td>
+<td>ESCALADE</td>
+<td>2015.0</td>
+</tr>
+<tr>
+<th>4</th>
+<td>0.2595</td>
+<td>11572276</td>
+<td>CHEVROLET</td>
+<td>MALIBU</td>
+<td>2012.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>
+Synthetic query: Brakes
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>similarity</th>
+<th>complaint_id</th>
+<th>make</th>
+<th>model</th>
+<th>model_year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>0.2060</td>
+<td>11309082</td>
+<td>HONDA</td>
+<td>ODYSSEY</td>
+<td>2018.0</td>
+</tr>
+<tr>
+<th>1</th>
+<td>0.2035</td>
+<td>11639827</td>
+<td>RAM</td>
+<td>2500</td>
+<td>2023.0</td>
+</tr>
+<tr>
+<th>2</th>
+<td>0.2013</td>
+<td>11518743</td>
+<td>CHEVROLET</td>
+<td>TAHOE</td>
+<td>2017.0</td>
+</tr>
+<tr>
+<th>3</th>
+<td>0.1998</td>
+<td>11738622</td>
+<td>HYUNDAI</td>
+<td>SONATA</td>
+<td>2025.0</td>
+</tr>
+<tr>
+<th>4</th>
+<td>0.1940</td>
+<td>11487002</td>
+<td>FORD</td>
+<td>EDGE</td>
+<td>2011.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>
+Synthetic query: Engine
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>similarity</th>
+<th>complaint_id</th>
+<th>make</th>
+<th>model</th>
+<th>model_year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>0.2284</td>
+<td>11446082</td>
+<td>ACURA</td>
+<td>RDX</td>
+<td>2019.0</td>
+</tr>
+<tr>
+<th>1</th>
+<td>0.1974</td>
+<td>11384618</td>
+<td>JEEP</td>
+<td>CHEROKEE</td>
+<td>2019.0</td>
+</tr>
+<tr>
+<th>2</th>
+<td>0.1909</td>
+<td>11377083</td>
+<td>NISSAN</td>
+<td>MURANO</td>
+<td>2010.0</td>
+</tr>
+<tr>
+<th>3</th>
+<td>0.1754</td>
+<td>11683968</td>
+<td>NISSAN</td>
+<td>ALTIMA</td>
+<td>2019.0</td>
+</tr>
+<tr>
+<th>4</th>
+<td>0.1732</td>
+<td>11406712</td>
+<td>FORD</td>
+<td>FOCUS</td>
+<td>2014.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>
+Synthetic query: Electrical
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>similarity</th>
+<th>complaint_id</th>
+<th>make</th>
+<th>model</th>
+<th>model_year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>0.2295</td>
+<td>11460410</td>
+<td>SUBARU</td>
+<td>OUTBACK</td>
+<td>2019.0</td>
+</tr>
+<tr>
+<th>1</th>
+<td>0.2153</td>
+<td>11561212</td>
+<td>HYUNDAI</td>
+<td>GENESIS</td>
+<td>2010.0</td>
+</tr>
+<tr>
+<th>2</th>
+<td>0.1882</td>
+<td>11424563</td>
+<td>SUBARU</td>
+<td>OUTBACK</td>
+<td>2016.0</td>
+</tr>
+<tr>
+<th>3</th>
+<td>0.1838</td>
+<td>11374176</td>
+<td>SUBARU</td>
+<td>OUTBACK</td>
+<td>2017.0</td>
+</tr>
+<tr>
+<th>4</th>
+<td>0.1724</td>
+<td>11430750</td>
+<td>SUBARU</td>
+<td>OUTBACK</td>
+<td>2019.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5c3d690a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Step-8.10-%E2%80%94-Export-results-and-verify-everything">Step 8.10 — Export results and verify everything<a class="anchor-link" href="#Step-8.10-%E2%80%94-Export-results-and-verify-everything">¶</a></h2><h3 id="Cell-18-%E2%80%94-Final-exports-and-quality-checks">Cell 18 — Final exports and quality checks<a class="anchor-link" href="#Cell-18-%E2%80%94-Final-exports-and-quality-checks">¶</a></h3>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f4e877cb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ---------------------------------------------</span>
+<span class="c1"># A. Export evaluation tables</span>
+<span class="c1"># ---------------------------------------------</span>
+
+<span class="n">export_tables</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"dataset_split_summary.csv"</span><span class="p">:</span> <span class="n">split_summary</span><span class="p">,</span>
+    <span class="s2">"retrieval_index_summary.csv"</span><span class="p">:</span> <span class="n">index_summary</span><span class="p">,</span>
+    <span class="s2">"component_relevance_summary.csv"</span><span class="p">:</span> <span class="n">relevance_summary</span><span class="p">,</span>
+    <span class="s2">"evaluation_query_summary.csv"</span><span class="p">:</span> <span class="n">query_summary</span><span class="p">,</span>
+    <span class="s2">"validation_retrieval_summary.csv"</span><span class="p">:</span> <span class="n">validation_summary</span><span class="p">,</span>
+    <span class="s2">"test_retrieval_summary.csv"</span><span class="p">:</span> <span class="n">test_summary</span><span class="p">,</span>
+    <span class="s2">"validation_query_metrics.csv"</span><span class="p">:</span> <span class="n">validation_results</span><span class="p">,</span>
+    <span class="s2">"test_query_metrics.csv"</span><span class="p">:</span> <span class="n">test_results</span><span class="p">,</span>
+    <span class="s2">"full_index_summary.csv"</span><span class="p">:</span> <span class="n">full_summary</span><span class="p">,</span>
+    <span class="s2">"manual_retrieval_rankings.csv"</span><span class="p">:</span> <span class="n">manual_rankings</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">for</span> <span class="n">filename</span><span class="p">,</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">export_tables</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+
+    <span class="n">table</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+        <span class="n">RESULTS_DIR</span> <span class="o">/</span> <span class="n">filename</span><span class="p">,</span>
+        <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+
+<span class="c1"># ---------------------------------------------</span>
+<span class="c1"># B. Save evaluation indexes for reproducibility</span>
+<span class="c1"># ---------------------------------------------</span>
+
+<span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span>
+    <span class="n">retrieval_tfidf</span><span class="p">,</span>
+    <span class="n">MODEL_DIR</span> <span class="o">/</span> <span class="s2">"evaluation_tfidf_vectorizer.joblib"</span>
+<span class="p">)</span>
+
+<span class="n">sparse</span><span class="o">.</span><span class="n">save_npz</span><span class="p">(</span>
+    <span class="n">MODEL_DIR</span> <span class="o">/</span> <span class="s2">"evaluation_tfidf_matrix.npz"</span><span class="p">,</span>
+    <span class="n">X_tfidf_index</span>
+<span class="p">)</span>
+
+<span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span>
+    <span class="n">retrieval_bow</span><span class="p">,</span>
+    <span class="n">MODEL_DIR</span> <span class="o">/</span> <span class="s2">"evaluation_bow_vectorizer.joblib"</span>
+<span class="p">)</span>
+
+<span class="n">sparse</span><span class="o">.</span><span class="n">save_npz</span><span class="p">(</span>
+    <span class="n">MODEL_DIR</span> <span class="o">/</span> <span class="s2">"evaluation_bow_matrix.npz"</span><span class="p">,</span>
+    <span class="n">X_bow_index</span>
+<span class="p">)</span>
+
+<span class="n">evaluation_row_mapping</span> <span class="o">=</span> <span class="n">index_df</span><span class="p">[</span>
+    <span class="p">[</span><span class="s2">"complaint_id"</span><span class="p">]</span>
+<span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">evaluation_row_mapping</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span>
+    <span class="n">MODEL_DIR</span> <span class="o">/</span> <span class="s2">"evaluation_row_mapping.parquet"</span><span class="p">,</span>
+    <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+<span class="p">)</span>
+
+<span class="c1"># ---------------------------------------------</span>
+<span class="c1"># C. Save evaluation query IDs</span>
+<span class="c1"># ---------------------------------------------</span>
+
+<span class="n">query_mapping</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">validation_queries</span><span class="p">[</span>
+            <span class="p">[</span><span class="s2">"complaint_id"</span><span class="p">]</span>
+        <span class="p">]</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">partition</span><span class="o">=</span><span class="s2">"validation"</span><span class="p">),</span>
+
+        <span class="n">test_queries</span><span class="p">[</span>
+            <span class="p">[</span><span class="s2">"complaint_id"</span><span class="p">]</span>
+        <span class="p">]</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">partition</span><span class="o">=</span><span class="s2">"test"</span><span class="p">),</span>
+    <span class="p">],</span>
+    <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+
+<span class="n">query_mapping</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span>
+    <span class="n">RESULTS_DIR</span> <span class="o">/</span> <span class="s2">"evaluation_query_mapping.parquet"</span><span class="p">,</span>
+    <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+<span class="p">)</span>
+
+<span class="c1"># ---------------------------------------------</span>
+<span class="c1"># D. Save experiment metadata</span>
+<span class="c1"># ---------------------------------------------</span>
+
+<span class="n">metadata</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"notebook"</span><span class="p">:</span> <span class="s2">"08_similarity_search_retrieval"</span><span class="p">,</span>
+    <span class="s2">"total_complaints"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)),</span>
+    <span class="s2">"evaluation_index_size"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">index_df</span><span class="p">)),</span>
+    <span class="s2">"full_index_size"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">full_row_mapping</span><span class="p">)),</span>
+    <span class="s2">"validation_queries"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">validation_queries</span><span class="p">)),</span>
+    <span class="s2">"test_queries"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">test_queries</span><span class="p">)),</span>
+    <span class="s2">"random_seed"</span><span class="p">:</span> <span class="n">RANDOM_SEED</span><span class="p">,</span>
+    <span class="s2">"retrieval_methods"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"Binary BoW"</span><span class="p">,</span>
+        <span class="s2">"TF-IDF"</span>
+    <span class="p">],</span>
+    <span class="s2">"validation_selected_method"</span><span class="p">:</span> <span class="n">best_method</span><span class="p">,</span>
+    <span class="s2">"deployment_index_method"</span><span class="p">:</span> <span class="s2">"TF-IDF"</span><span class="p">,</span>
+    <span class="s2">"feature_representation"</span><span class="p">:</span> <span class="s2">"text_clean"</span><span class="p">,</span>
+    <span class="s2">"ngram_range"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+    <span class="s2">"primary_selection_metric"</span><span class="p">:</span> <span class="s2">"AP@10"</span><span class="p">,</span>
+    <span class="s2">"automatic_relevance"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"At least one shared NHTSA component label "</span>
+        <span class="s2">"excluding UNKNOWN OR OTHER"</span>
+    <span class="p">),</span>
+    <span class="s2">"manual_annotation_status"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"Complete only after human judgments are entered"</span>
+    <span class="p">),</span>
+    <span class="s2">"limitations"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"Shared component labels are only a relevance proxy."</span><span class="p">,</span>
+        <span class="s2">"The automatic benchmark excludes queries with no indexed label match."</span><span class="p">,</span>
+        <span class="s2">"Exact-text deduplication does not eliminate all near duplicates."</span><span class="p">,</span>
+        <span class="s2">"TF-IDF emphasizes lexical rather than deep semantic similarity."</span><span class="p">,</span>
+        <span class="s2">"The full 70K deployment index is separate from the evaluation index."</span><span class="p">,</span>
+        <span class="s2">"Prepared narratives have not been certified fully anonymized."</span>
+    <span class="p">]</span>
+<span class="p">}</span>
+
+<span class="n">METADATA_PATH</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">RESULTS_DIR</span> <span class="o">/</span> <span class="s2">"retrieval_metadata.json"</span>
+<span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span>
+    <span class="n">METADATA_PATH</span><span class="p">,</span>
+    <span class="s2">"w"</span><span class="p">,</span>
+    <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
+<span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="n">file</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="c1"># ---------------------------------------------</span>
+<span class="c1"># E. Validate saved deployment artifacts</span>
+<span class="c1"># ---------------------------------------------</span>
+
+<span class="n">saved_full_matrix</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">load_npz</span><span class="p">(</span>
+    <span class="n">FULL_MATRIX_PATH</span>
+<span class="p">)</span>
+
+<span class="n">saved_full_mapping</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span>
+    <span class="n">FULL_MAPPING_PATH</span>
+<span class="p">)</span>
+
+<span class="n">saved_vectorizer</span> <span class="o">=</span> <span class="n">joblib</span><span class="o">.</span><span class="n">load</span><span class="p">(</span>
+    <span class="n">FULL_VECTORIZER_PATH</span>
+<span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">saved_full_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">70_000</span>
+
+<span class="k">assert</span> <span class="p">(</span>
+    <span class="n">saved_full_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">saved_vectorizer</span><span class="o">.</span><span class="n">get_feature_names_out</span><span class="p">())</span>
+<span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">saved_full_mapping</span><span class="p">[</span><span class="s2">"complaint_id"</span><span class="p">]</span><span class="o">.</span><span class="n">is_unique</span>
+
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span>
+    <span class="n">saved_full_mapping</span><span class="p">[</span><span class="s2">"complaint_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"complaint_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">saved_full_matrix</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">query_mapping</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span>
+    <span class="nb">len</span><span class="p">(</span><span class="n">validation_queries</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">test_queries</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Notebook 08 completed successfully!"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Evaluation index documents:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">index_df</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Deployment index documents:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">full_row_mapping</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Indexed vocabulary size:"</span><span class="p">,</span> <span class="n">X_full</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Validation-selected method:"</span><span class="p">,</span> <span class="n">best_method</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Exported analytical tables:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">export_tables</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Generated figures:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">FIGURES_DIR</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.png"</span><span class="p">))))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Model directory:"</span><span class="p">,</span> <span class="n">MODEL_DIR</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Notebook 08 completed successfully!
+Evaluation index documents: 48992
+Deployment index documents: 70000
+Indexed vocabulary size: 50000
+Validation-selected method: TF-IDF
+Exported analytical tables: 10
+Generated figures: 2
+Model directory: D:\UNIDEB\S3\Text and web mining\text-web-mining-project\models\retrieval
 </pre>
 </div>
 </div>
