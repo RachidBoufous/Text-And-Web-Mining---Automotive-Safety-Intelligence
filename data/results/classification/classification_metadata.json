@@ -1,0 +1,55 @@
+{
+  "notebook": "07_multilabel_component_classification",
+  "algorithm": "OneVsRest LogisticRegression",
+  "source_dataset": "vehicle_complaints_70k_prepared.parquet",
+  "total_documents": 70000,
+  "training_documents": 48992,
+  "validation_documents": 10502,
+  "test_documents": 10506,
+  "target_labels": [
+    "ENGINE",
+    "ELECTRICAL SYSTEM",
+    "POWER TRAIN",
+    "STEERING",
+    "SERVICE BRAKES",
+    "FUEL/PROPULSION SYSTEM",
+    "AIR BAGS",
+    "STRUCTURE:BODY",
+    "VEHICLE SPEED CONTROL",
+    "SUSPENSION"
+  ],
+  "excluded_target_labels": [
+    "UNKNOWN OR OTHER"
+  ],
+  "min_training_support": 500,
+  "features": 50000,
+  "text_representation": "text_clean",
+  "ngram_range": [
+    1,
+    2
+  ],
+  "random_seed": 42,
+  "thresholds": {
+    "ENGINE": 0.55,
+    "ELECTRICAL SYSTEM": 0.55,
+    "POWER TRAIN": 0.65,
+    "STEERING": 0.7,
+    "SERVICE BRAKES": 0.6,
+    "FUEL/PROPULSION SYSTEM": 0.7,
+    "AIR BAGS": 0.7,
+    "STRUCTURE:BODY": 0.65,
+    "VEHICLE SPEED CONTROL": 0.65,
+    "SUSPENSION": 0.65
+  },
+  "split_strategy": "GroupShuffleSplit with grouping based on identical text_topic representations",
+  "test_micro_f1": 0.6850932258971236,
+  "test_macro_f1": 0.6613306857719671,
+  "limitations": [
+    "Only selected NHTSA components are predicted.",
+    "Absent labels are treated as negative.",
+    "Near-duplicates may remain across splits.",
+    "Reported labels are not independently verified defects.",
+    "Scores are not calibrated defect probabilities.",
+    "Narrative privacy review remains incomplete."
+  ]
+}

@@ -51,13 +51,12 @@ dist/
 # These may include source narratives or identifiers and are rebuilt from notebooks.
 /data/raw/
 /data/interim/
-/data/processed/
-/data/results/
+/data/processed/*
+/data/results/**
 /data/cache/
 
-# Trained ML models and sparse matrices. The dashboard requires these locally,
-# but they should not be committed to a standard public Git repository.
-/models/
+# Generated model files are ignored by default.
+/models/**
 
 # Accidental generated artifacts outside their standard directories
 *.joblib
@@ -73,6 +72,36 @@ dist/
 *.db
 *.db-journal
 *.zip
+
+# Runtime files used by the Streamlit dashboard.
+!/data/results/classification/
+!/data/results/nmf/
+!/data/results/retrieval/
+!/models/classification/
+!/models/nmf/
+!/models/retrieval/
+!/data/processed/vehicle_complaints_70k_prepared.parquet
+!/data/results/classification/additional_test_diagnostics.csv
+!/data/results/classification/classification_metadata.json
+!/data/results/classification/per_label_metrics.csv
+!/data/results/classification/test_evaluation.csv
+!/data/results/classification/threshold_selection.csv
+!/data/results/nmf/component_topic_associations.csv
+!/data/results/nmf/document_topic_assignments.parquet
+!/data/results/nmf/model_comparison.csv
+!/data/results/nmf/topic_similarity.csv
+!/data/results/nmf/topic_summary.csv
+!/data/results/nmf/topic07_admin_sensitivity.csv
+!/data/results/retrieval/human_relevance_summary.csv
+!/data/results/retrieval/test_retrieval_summary.csv
+!/data/results/retrieval/validation_retrieval_summary.csv
+!/models/classification/classification_tfidf.joblib
+!/models/classification/component_classifier.joblib
+!/models/classification/component_thresholds.npy
+!/models/nmf/nmf_topic_model.joblib
+!/models/retrieval/retrieval_full_matrix.npz
+!/models/retrieval/retrieval_full_row_mapping.parquet
+!/models/retrieval/retrieval_full_tfidf.joblib
 
 # Keep local backups of old dashboard versions out of Git
 /app/streamlit_app_v1.py

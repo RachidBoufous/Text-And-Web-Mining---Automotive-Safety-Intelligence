@@ -1,0 +1,7 @@
+Metric,Value
+Test complaints with selected labels,7737.0
+Test complaints with no selected labels,2769.0
+Exact match — all complaints,0.549971444888635
+Exact match — complaints with selected labels,0.5309551505751583
+Correct no-label prediction rate,0.60310581437342
+At least one true label recovered,0.8445133772780148
